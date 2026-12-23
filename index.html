@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=c52c8b7f">
+  <link rel="stylesheet" href="styles.css?v=0abfcfca">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -85,6 +85,11 @@
         <button class="botao-principal loja-acao" type="button"></button>
         <p class="loja-aviso" aria-live="polite"></p>
       </div>
+      <form class="loja-gift" autocomplete="off">
+        <button class="botao-texto" type="button">Resgatar código</button>
+        <input class="campo" placeholder="BIRD-XXXX-XXXX-XXXX" aria-label="Código do gift card" maxlength="24" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" hidden>
+        <button class="botao-pequeno" type="submit" hidden>Resgatar</button>
+      </form>
     </div>
   </section>
 
@@ -291,6 +296,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=5c7430de"></script>
+  <script type="module" src="game.js?v=1cf38af8"></script>
 </body>
 </html>

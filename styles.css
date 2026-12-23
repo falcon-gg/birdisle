@@ -1518,3 +1518,10 @@ a.loja-acao { display: inline-flex; align-items: center; justify-content: center
 .toque .quiz-opcoes button { min-height: 44px; font-size: 14px; padding: 4px 10px; }
 .toque .quiz-opcoes kbd { display: none; }
 .toque:has(#quiz:not([hidden])) #anuncio .anuncio-texto { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* gift card na loja */
+.loja-gift { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; }
+.loja-gift .campo { flex: 1; min-width: 0; height: 44px; font-size: 17px; text-transform: uppercase; }
+.loja-gift [hidden] { display: none; }
+.toque .loja-gift { min-height: 40px; margin-top: 0; }
+.toque .loja-gift .campo { height: 40px; }
