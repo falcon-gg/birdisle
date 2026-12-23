@@ -1308,7 +1308,6 @@ body.toque {
 .toque .menu { gap: 0; }
 .toque .menu button { min-height: 38px; padding: 0; font-size: clamp(20px, 5.8dvh, 30px); }
 .toque .menu button[data-acao="jogar"] { min-height: 44px; font-size: clamp(26px, 8dvh, 40px); margin: 0; }
-.toque .menu button[data-acao="admin"] { display: none; }
 .toque .menu-divisor { margin: 5px 0; }
 .toque #selo-conta { position: absolute; right: var(--lado-d); top: var(--topo); margin: 0; font-size: 14px; }
 .toque :is(.botao-voltar, #voltar), .toque :is(#tela-saves, #tela-config, #tela-perfil, #tela-admin, #tela-multi) .botao-voltar { left: var(--lado-e); top: var(--topo); width: 44px; height: 44px; border-radius: 10px; }
@@ -1414,3 +1413,13 @@ body.toque {
 .eb-acoes { display: flex; justify-content: space-between; align-items: center; }
 .toque .eb-acoes .botao-texto { font-size: 15px; }
 .toque .eb-acoes .botao-principal { min-width: 6em; height: 40px; }
+
+/* ---- loja: só o aviso, por enquanto */
+#tela-loja { display: grid; place-content: center; justify-items: center; }
+#tela-loja .botao-voltar { position: absolute; top: 4.5vh; left: 3.2vw; }
+.toque #tela-loja .botao-voltar { left: var(--lado-e); top: var(--topo); }
+.em-breve { margin: 0; padding: 18px 44px; font-size: clamp(24px, 3vw, 36px); color: #fff6e4; background: #7a5233; border: 3px solid #54361f; box-shadow: 0 6px 0 #3f2816; }
+.toque .menu button:is([data-acao="admin"], [data-pausa="admin"]) { font-size: clamp(18px, 5dvh, 26px); }
+/* o painel admin tem muitas abas: elas rolam para o lado em vez de alargar o painel */
+.toque :is(#tela-config, #tela-perfil, #tela-admin) { grid-template-columns: minmax(0, 1fr); }
+.toque .config-abas { justify-content: flex-start; }

@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=83e2bee6">
+  <link rel="stylesheet" href="styles.css?v=25188923">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -58,7 +58,7 @@
       <button type="button" data-acao="jogar"><span class="marcador" aria-hidden="true"></span>Jogar</button>
       <button type="button" data-acao="multiplayer"><span class="marcador" aria-hidden="true"></span>Multiplayer</button>
       <button type="button" data-acao="customizar"><span class="marcador" aria-hidden="true"></span>Customizar</button>
-      <button type="button" data-acao="rever"><span class="marcador" aria-hidden="true"></span>Rever abertura</button>
+      <button type="button" data-acao="loja"><span class="marcador" aria-hidden="true"></span>Loja</button>
       <span class="menu-divisor" aria-hidden="true"></span>
       <button type="button" data-acao="perfil" hidden><span class="marcador" aria-hidden="true"></span>Perfil</button>
       <button type="button" data-acao="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
@@ -66,6 +66,15 @@
     </nav>
     <p id="selo-conta" hidden></p>
     <p id="dica-tela" hidden>Para jogar sem a barra do navegador: Compartilhar, Adicionar à Tela de Início, e abra pelo ícone.</p>
+  </section>
+
+  <!-- Loja: ainda não está pronta -->
+  <section id="tela-loja" class="tela" aria-label="Loja">
+    <button class="botao-voltar" data-loja="voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 class="titulo titulo-medio">LOJA</h1>
+    <p class="em-breve">Em breve</p>
   </section>
 
   <!-- Perfil do jogador -->
@@ -146,6 +155,7 @@
     <nav class="menu">
       <button type="button" data-pausa="continuar"><span class="marcador" aria-hidden="true"></span>Continuar</button>
       <button type="button" data-pausa="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
+      <button type="button" data-pausa="admin" hidden><span class="marcador" aria-hidden="true"></span>Painel admin</button>
       <button type="button" data-pausa="sair"><span class="marcador" aria-hidden="true"></span>Sair para o menu</button>
     </nav>
   </section>
@@ -252,6 +262,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=ce7fdb59"></script>
+  <script type="module" src="game.js?v=011b8669"></script>
 </body>
 </html>
