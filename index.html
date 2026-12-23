@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#22303d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bird Isle">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
+  <title>Bird Isle</title>
+  <link rel="stylesheet" href="styles.css?v=ab40db2c">
+</head>
+<body data-estado="carregando">
+  <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
+  <div id="escurecer" aria-hidden="true"></div>
+  <canvas id="previa" aria-label="Pássaro escolhido em 3D"></canvas>
+
+  <!-- Carregando -->
+  <div id="carregando">
+    <img class="cs-fundo" alt="">
+    <h1 class="titulo">Bird Isle</h1>
+    <p>Carregando a ilha…</p>
+    <span class="cs-barra" aria-hidden="true"><i></i></span>
+  </div>
+
+  <!-- Entrada (e-mail e senha + nickname) -->
+  <section id="tela-login" class="tela" aria-label="Entrar">
+    <button class="botao-voltar" data-login="voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 class="titulo">Bird Isle</h1>
+    <div class="login-painel">
+      <form class="login-passo" data-passo="entrar" autocomplete="on">
+        <input id="campo-email" class="campo" type="email" autocomplete="email" spellcheck="false" placeholder="E-mail" aria-label="E-mail">
+        <input id="campo-senha" class="campo" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha">
+        <input id="campo-senha2" class="campo" type="password" autocomplete="new-password" placeholder="Repita a senha" aria-label="Repita a senha" hidden>
+        <button type="submit" class="botao-principal" data-login="enviar">Entrar</button>
+        <button type="button" class="botao-texto" data-login="alternar">Não tem conta? Criar conta</button>
+      </form>
+      <form class="login-passo" data-passo="nick" hidden autocomplete="off">
+        <p class="login-dica">Escolha seu nickname. Dá para trocar depois; o seu Bird ID nunca muda.</p>
+        <input id="campo-nick" maxlength="16" spellcheck="false" placeholder="Escolher nickname" aria-label="Nickname">
+        <button type="submit" class="botao-principal">Continuar</button>
+      </form>
+      <p class="login-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Menu principal -->
+  <section id="tela-menu" class="tela" aria-label="Menu principal">
+    <h1 class="titulo">Bird Isle</h1>
+    <nav class="menu">
+      <button type="button" data-acao="jogar"><span class="marcador" aria-hidden="true"></span>Jogar</button>
+      <button type="button" data-acao="multiplayer"><span class="marcador" aria-hidden="true"></span>Multiplayer</button>
+      <button type="button" data-acao="customizar"><span class="marcador" aria-hidden="true"></span>Customizar</button>
+      <button type="button" data-acao="rever"><span class="marcador" aria-hidden="true"></span>Rever abertura</button>
+      <span class="menu-divisor" aria-hidden="true"></span>
+      <button type="button" data-acao="perfil" hidden><span class="marcador" aria-hidden="true"></span>Perfil</button>
+      <button type="button" data-acao="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
+      <button type="button" data-acao="admin" hidden><span class="marcador" aria-hidden="true"></span>Painel admin</button>
+    </nav>
+    <p id="selo-conta" hidden></p>
+  </section>
+
+  <!-- Perfil do jogador -->
+  <section id="tela-perfil" class="tela" aria-label="Perfil">
+    <button class="botao-voltar" data-perfil="voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="config-painel" role="dialog" aria-label="Perfil">
+      <h2>PERFIL</h2>
+      <div class="config-abas" role="tablist">
+        <button type="button" role="tab" data-aba-perfil="conta" class="ativa">Conta</button>
+        <button type="button" role="tab" data-aba-perfil="skins">Skins</button>
+        <button type="button" role="tab" data-aba-perfil="tags">Tags</button>
+        <button type="button" role="tab" data-aba-perfil="conquistas">Conquistas</button>
+        <button type="button" role="tab" data-aba-perfil="estatisticas">Estatísticas</button>
+        <button type="button" role="tab" data-aba-perfil="competicoes">Competições</button>
+      </div>
+      <div class="config-corpo" id="perfil-corpo"></div>
+    </div>
+  </section>
+
+  <!-- Painel administrativo (só aparece para a conta Owner; o servidor confere cada comando) -->
+  <section id="tela-admin" class="tela" aria-label="Painel administrativo">
+    <button class="botao-voltar" data-admin="voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="config-painel painel-admin" role="dialog" aria-label="Admin Abuse">
+      <h2>ADMIN ABUSE</h2>
+      <div class="config-abas" role="tablist">
+        <button type="button" role="tab" data-aba-admin="aovivo" class="ativa">Ao vivo</button>
+        <button type="button" role="tab" data-aba-admin="drops">Drops</button>
+        <button type="button" role="tab" data-aba-admin="competicoes">Competições</button>
+        <button type="button" role="tab" data-aba-admin="economia">Economia</button>
+        <button type="button" role="tab" data-aba-admin="eventos">Eventos</button>
+        <button type="button" role="tab" data-aba-admin="jogadores">Jogadores</button>
+        <button type="button" role="tab" data-aba-admin="recursos">Recursos e ilha</button>
+        <button type="button" role="tab" data-aba-admin="historico">Histórico</button>
+        <button type="button" role="tab" data-aba-admin="gigante" hidden>Giant Owner</button>
+      </div>
+      <div class="config-corpo" id="admin-corpo"></div>
+      <p class="admin-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Escolha do save (antes de Jogar, Criar sala e Entrar) -->
+  <section id="tela-saves" class="tela" aria-label="Escolha o save">
+    <button class="botao-voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 class="titulo titulo-medio">ESCOLHA O SAVE</h1>
+    <div class="saves"></div>
+    <p class="saves-dica" aria-live="polite"></p>
+  </section>
+
+  <!-- Multiplayer -->
+  <section id="tela-multi" class="tela" aria-label="Multiplayer">
+    <button id="voltar-multi" class="botao-voltar" type="button" aria-label="Voltar ao menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 class="titulo titulo-medio">MULTIPLAYER</h1>
+    <nav class="menu">
+      <button type="button" data-multi="criar"><span class="marcador" aria-hidden="true"></span>Criar sala</button>
+    </nav>
+    <form id="form-entrar" class="entrar-sala" autocomplete="off">
+      <label for="codigo-sala">CÓDIGO DA SALA DO AMIGO</label>
+      <div class="linha-codigo">
+        <input id="codigo-sala" maxlength="8" spellcheck="false" placeholder="ABCDE" aria-label="Código da sala">
+        <button type="submit" data-multi="entrar">Entrar</button>
+      </div>
+    </form>
+    <p id="status-multi" class="status-multi" aria-live="polite"></p>
+  </section>
+
+  <!-- Pausa (ESC durante a partida) -->
+  <section id="tela-pausa" class="tela" aria-label="Pausa">
+    <button id="sala" type="button" title="Clique para copiar o código" data-ativo="nao"><span class="rotulo">Sala</span> <span class="codigo">-----</span> <span class="jogadores">1 jogador</span></button>
+    <h1 class="titulo titulo-medio">PAUSA</h1>
+    <nav class="menu">
+      <button type="button" data-pausa="continuar"><span class="marcador" aria-hidden="true"></span>Continuar</button>
+      <button type="button" data-pausa="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
+      <button type="button" data-pausa="sair"><span class="marcador" aria-hidden="true"></span>Sair para o menu</button>
+    </nav>
+  </section>
+
+  <!-- Configurações -->
+  <section id="tela-config" class="tela" aria-label="Configurações">
+    <button class="botao-voltar" data-config="voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="config-painel" role="dialog" aria-label="Configurações">
+      <h2>CONFIGURAÇÕES</h2>
+      <div class="config-abas" role="tablist">
+        <button type="button" role="tab" data-aba="audio" class="ativa" aria-selected="true">Áudio</button>
+        <button type="button" role="tab" data-aba="video" aria-selected="false">Vídeo</button>
+        <button type="button" role="tab" data-aba="controles" aria-selected="false">Controles</button>
+      </div>
+      <div class="config-corpo"></div>
+      <div class="config-rodape">
+        <button type="button" class="botao-texto" data-config="restaurar">Restaurar padrão</button>
+        <button type="button" class="botao-principal" data-config="aplicar" disabled>Aplicar</button>
+      </div>
+    </div>
+    <div class="config-dialogo" hidden></div>
+  </section>
+
+  <!-- Customização -->
+  <section id="tela-custom" class="tela" aria-label="Personalizar">
+    <button id="voltar" type="button" aria-label="Voltar ao menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="painel">
+      <h2>PERSONALIZAR</h2>
+      <div class="abas" role="tablist">
+        <button type="button" role="tab" data-aba="passaro" class="ativa" aria-selected="true">Pássaro</button>
+        <button type="button" role="tab" data-aba="variacao" aria-selected="false">Variação</button>
+      </div>
+      <div id="grade" class="grade" role="listbox" aria-label="Escolha"></div>
+    </div>
+  </section>
+
+  <!-- Jogo -->
+  <section id="tela-jogo" class="tela" aria-label="Jogo">
+    <div id="selo-voz" hidden data-ligado="nao"><span class="tecla-voz">T</span> <span class="icone-voz" aria-hidden="true"></span><span class="texto-voz">Microfone desligado</span></div>
+    <div id="bussola" aria-hidden="true"></div>
+    <div id="missao-hud" aria-label="Tarefas" hidden></div>
+    <div id="relogio" aria-label="Hora do dia"><span class="icone" aria-hidden="true">☀️</span><span class="hora">09:30</span></div>
+    <p id="aviso" aria-live="polite"></p>
+    <div id="drop" hidden role="alert">
+      <span class="drop-titulo">DROP!</span>
+      <span class="drop-item"></span>
+      <span class="drop-resto"></span>
+      <button type="button" class="botao-principal" data-drop="pegar"><kbd>P</kbd> Pegar</button>
+    </div>
+    <p id="fps" hidden>0 FPS</p>
+    <p id="prompt-npc" hidden><kbd class="tecla-interagir">E</kbd> conversar com <span class="quem"></span></p>
+    <div id="dialogo-npc" hidden role="dialog" aria-live="polite">
+      <div class="balao">
+        <span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
+        <div class="cabecalho"><span class="nome"></span><span class="papel"></span><span class="coracoes"></span></div>
+        <p class="fala"></p>
+        <!-- indicador "E ▸" de que há mais fala (dialogo.js mostra/esconde com .hidden) -->
+        <span class="continuar" hidden aria-hidden="true"><kbd class="tecla-interagir">E</kbd>▸</span>
+      </div>
+      <div class="opcoes"></div>
+    </div>
+    <!-- ação perto de um objeto (sentar, dormir, abrir o baú…): ui-avisos.js criarPromptAcao -->
+    <p id="prompt-acao" hidden><kbd class="tecla-interagir">E</kbd> <span class="texto"></span></p>
+    <!-- modo de construção: ui-construcao.js criarHudConstrucao -->
+    <div id="hud-construcao" hidden role="status"></div>
+    <!-- título grande ao revelar uma região: ui-avisos.js avisoGrande -->
+    <div id="aviso-grande" hidden role="status" aria-live="assertive"></div>
+    <div id="painel-barco" data-modo="oculto">
+      <p class="embarcar"><kbd class="tecla-interagir">E</kbd> pilotar o barco</p>
+      <div class="instrumentos">
+        <div class="linha"><span class="rotulo">VELOCIDADE</span><span class="velocidade">0,0 nós</span></div>
+        <div class="linha"><span class="rotulo">VELA</span><span class="vela-barra"><i></i></span><span class="vela-texto">0%</span></div>
+        <button type="button" class="sair-timao">Sair do timão</button>
+      </div>
+    </div>
+    <!-- mira no centro exato da tela (1ª e 3ª pessoa); .oculta esconde -->
+    <div id="mira" aria-hidden="true"></div>
+    <!-- barra de 3 espaços; .selecionado é controlado por hotbar.js -->
+    <div id="hotbar" aria-label="Itens">
+      <div class="slot selecionado" data-slot="0"><span class="tecla-slot" aria-hidden="true">1</span><img class="icone" src="assets/ui/vara.png" alt="Vara de pesca" draggable="false"></div>
+      <div class="slot" data-slot="1"><span class="tecla-slot" aria-hidden="true">2</span></div>
+      <div class="slot" data-slot="2"><span class="tecla-slot" aria-hidden="true">3</span></div>
+    </div>
+    <!-- mochila: à direita da hotbar, sem encostar; a tecla vem das Configurações > Controles -->
+    <button id="botao-mochila" type="button" aria-label="Mochila"><span class="tecla-slot" aria-hidden="true">B</span><span class="icone-mochila" aria-hidden="true"></span></button>
+    <button id="botao-diario" type="button" aria-label="Diário: mapa, tarefas e cartas"><span class="tecla-slot" aria-hidden="true">N</span><span class="icone-diario" aria-hidden="true">🗺️</span></button>
+    <!-- janelas da Progressão (ui-loja.js, ui-construcao.js, ui-bau.js, ui-avisos.js): o conteúdo é montado pelo módulo -->
+    <div id="loja" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Mercado de Peixes"></div>
+    <div id="menu-construcao" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Construir"></div>
+    <div id="bau" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Baú"></div>
+    <div id="escolher-peixe" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Escolher peixe"></div>
+  </section>
+
+  <div id="anuncio" hidden role="status" aria-live="assertive"><span class="anuncio-de">ANÚNCIO</span><span class="anuncio-texto"></span></div>
+  <div id="emergencia" hidden role="alert"><strong>MODO DE EMERGÊNCIA</strong> <span class="emergencia-texto"></span></div>
+  <section id="filme" aria-label="A viagem" hidden>
+    <div id="filme-preto"></div>
+    <h1 id="filme-titulo" class="titulo">BIRD ISLE</h1>
+    <button id="filme-pular" type="button"><kbd>Espaço</kbd> Segure para pular<i></i></button>
+  </section>
+  <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
+  <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
+  <script type="module" src="game.js?v=ebade4a8"></script>
+</body>
+</html>
