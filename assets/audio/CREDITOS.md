@@ -40,3 +40,17 @@ Os sons da Kenney são do mesmo pacote já usado no barco (licença em `LICENCA-
 Sons gerados no próprio jogo (Web Audio em `web/src/som.js`, sem arquivo e sem licença de terceiros): revelação
 do deserto (vento quente, areia, brilhos e sinos), "toc" da martelada, sininhos de confirmar/melhorar/vender,
 chiado da fogueira ao cozinhar, canção de ninar ao dormir e o vento baixo de fundo no deserto.
+
+## Adm Abuse (adicionadas em 23/12/2026)
+
+Todas CC0 (domínio público), conferido na página de cada uma.
+
+| Arquivo | Uso no show | Título e autor | Fonte |
+|---|---|---|---|
+| `musica/abuse-disco.mp3` | Abertura disco | "Remembering the Time at the Disco (Loop)", de Pro Sensory | https://opengameart.org/content/loop-remembering-the-time-at-the-disco |
+| `musica/abuse-funked-up.mp3` | Chuva de ouro | "Funked Up", de Joth | https://opengameart.org/content/funked-up |
+| `musica/abuse-winning-the-race.ogg` | Torneio de pesca | "Winning the Race", de section31 | https://opengameart.org/content/winning-the-race |
+| `musica/abuse-party-sector.mp3` | Aurora | "Party Sector", de Joth | https://opengameart.org/content/party-sector |
+| `musica/abuse-the-rush.mp3` | Último minuto | "The Rush", de tebruno99 | https://opengameart.org/content/the-rush |
+| `musica/abuse-funky-victory.mp3` | Campeão e fogos | "Funky Victory Loop", de Archonic | https://opengameart.org/content/funky-victory-loop |
+| `musica/abuse-funky-house.mp3` | Drop final | "Funky House", de Of Far Different Nature | https://opengameart.org/content/funky-house |

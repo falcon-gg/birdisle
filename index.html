@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=cdc6a2d2">
+  <link rel="stylesheet" href="styles.css?v=99acaf82">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -115,7 +115,8 @@
     <div class="config-painel painel-admin" role="dialog" aria-label="Admin Abuse">
       <h2>ADMIN ABUSE</h2>
       <div class="config-abas" role="tablist">
-        <button type="button" role="tab" data-aba-admin="aovivo" class="ativa">Ao vivo</button>
+        <button type="button" role="tab" data-aba-admin="show" class="ativa">Adm Abuse</button>
+        <button type="button" role="tab" data-aba-admin="aovivo">Ao vivo</button>
         <button type="button" role="tab" data-aba-admin="drops">Drops</button>
         <button type="button" role="tab" data-aba-admin="competicoes">Competições</button>
         <button type="button" role="tab" data-aba-admin="economia">Economia</button>
@@ -214,6 +215,12 @@
     <div id="missao-hud" aria-label="Tarefas" hidden></div>
     <div id="relogio" aria-label="Hora do dia"><span class="icone" aria-hidden="true">☀️</span><span class="hora">09:30</span></div>
     <p id="aviso" aria-live="polite"></p>
+    <section id="torneio" hidden aria-label="Torneio de pesca">
+      <header><span>Torneio de pesca</span><b class="torneio-tempo"></b></header>
+      <ol class="torneio-lista"></ol>
+      <p class="torneio-eu"></p>
+    </section>
+    <div id="emotes" hidden role="group" aria-label="Emotes"></div>
     <div id="drop" hidden role="alert">
       <span class="drop-titulo">DROP!</span>
       <span class="drop-item"></span>
@@ -273,6 +280,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=8650b9e9"></script>
+  <script type="module" src="game.js?v=cb3e9a0a"></script>
 </body>
 </html>
