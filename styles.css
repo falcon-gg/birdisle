@@ -1385,3 +1385,32 @@ body.toque {
 .tela:not(.ativa) #controles-mobile *, .tela:not(.ativa) :is(.slot, .vela-barra, .embarcar, .sair-timao) { pointer-events: none !important; }
 .toque .save { padding: 0; }
 .toque .config-abas { flex: none; }
+
+/* aberto pelo ícone da Tela de Início: sem barra nenhuma, o jogo vai de ponta a ponta */
+@media (display-mode: standalone), (display-mode: fullscreen) { .toque #mundo, .toque #previa { height: 100vh; } }
+#dica-tela { display: none; }
+.toque #dica-tela:not([hidden]) { display: block; position: absolute; right: var(--lado-d); bottom: var(--pe); max-width: 270px; margin: 0; padding: 8px 12px; font-size: 13px; line-height: 1.3; text-align: right; color: var(--creme); background: rgba(40, 30, 22, 0.62); border-right: 4px solid #ffd34d; border-radius: 8px; }
+.botao-texto[hidden] { display: none; }
+.nota-botoes { font-size: 15px !important; margin: 4px 0 14px !important; }
+
+/* ---- arrumar os botões (só no site): o jogo atrás, cada botão com uma moldura que o dedo arrasta */
+#editor-botoes { position: fixed; inset: 0; z-index: 50; background: rgba(14, 10, 6, 0.45); touch-action: none; }
+.editando-botoes .tela:not(#tela-jogo) { visibility: hidden; }
+.editando-botoes #tela-jogo { opacity: 1; transform: none; transition: none; z-index: 51; pointer-events: none; }
+.editando-botoes #tela-jogo > :not(#controles-mobile):not(#hotbar):not(#botao-mochila):not(#botao-diario):not(#relogio) { display: none !important; }
+.editando-botoes #tela-jogo :is(#controles-mobile, #hotbar, #botao-mochila, #botao-diario, .mc-asa) { opacity: 1 !important; visibility: visible !important; pointer-events: none !important; transition: none !important; }
+.editando-botoes .mc-descer { transform: none !important; }
+.editando-botoes #tela-jogo * { pointer-events: none !important; }
+.eb-moldura { position: absolute; z-index: 1; border: 3px dashed rgba(246, 234, 210, 0.55); touch-action: none; cursor: grab; }
+.eb-moldura.escolhida { border: 3px solid #ffd34d; background: rgba(255, 211, 77, 0.14); }
+.eb-painel {
+  position: absolute; z-index: 2; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(330px, 44vw); padding: 10px 16px; display: grid; gap: 6px;
+  background: rgba(52, 38, 28, 0.94); border: 2px solid var(--borda); border-radius: 12px;
+}
+.eb-nome { margin: 0; text-align: center; font-size: 18px; font-weight: var(--peso-titulo); color: #ffe2a8; }
+.eb-tamanho { display: grid; grid-template-columns: auto 1fr 3em; align-items: center; gap: 10px; font-size: 14px; }
+.eb-tamanho input { min-width: 0; height: 36px; touch-action: none; }
+.eb-tamanho b { text-align: right; font-weight: var(--peso-botao); font-variant-numeric: tabular-nums; }
+.eb-acoes { display: flex; justify-content: space-between; align-items: center; }
+.toque .eb-acoes .botao-texto { font-size: 15px; }
+.toque .eb-acoes .botao-principal { min-width: 6em; height: 40px; }
