@@ -54,7 +54,7 @@ input, select, textarea, dialog { font-family: var(--fonte); }
   background: linear-gradient(90deg, rgba(14, 12, 10, 0.32) 0%, rgba(14, 12, 10, 0.42) 55%, rgba(14, 12, 10, 0.55) 100%);
   transition: opacity 0.6s var(--ease);
 }
-body[data-estado="custom"] #escurecer, body[data-estado="pausa"] #escurecer { opacity: 1; }
+body:is([data-estado="custom"], [data-estado="loja"]) #escurecer, body[data-estado="pausa"] #escurecer { opacity: 1; }
 body[data-estado="config"] #escurecer { opacity: 1; background: rgba(14, 10, 6, 0.5); }
 
 /* ave em 3D à esquerda */
@@ -64,7 +64,7 @@ body[data-estado="config"] #escurecer { opacity: 1; background: rgba(14, 10, 6, 
   transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
 }
 #previa:active { cursor: grabbing; }
-body[data-estado="custom"] #previa { opacity: 1; pointer-events: auto; transform: none; transition-delay: 0.12s; }
+body:is([data-estado="custom"], [data-estado="loja"]) #previa { opacity: 1; pointer-events: auto; transform: none; transition-delay: 0.12s; }
 
 /* telas */
 .tela {
@@ -1414,11 +1414,36 @@ body.toque {
 .toque .eb-acoes .botao-texto { font-size: 15px; }
 .toque .eb-acoes .botao-principal { min-width: 6em; height: 40px; }
 
-/* ---- loja: só o aviso, por enquanto */
-#tela-loja { display: grid; place-content: center; justify-items: center; }
-#tela-loja .botao-voltar { position: absolute; top: 4.5vh; left: 3.2vw; }
+/* ---- loja de itens */
 .toque #tela-loja .botao-voltar { left: var(--lado-e); top: var(--topo); }
-.em-breve { margin: 0; padding: 18px 44px; font-size: clamp(24px, 3vw, 36px); color: #fff6e4; background: #7a5233; border: 3px solid #54361f; box-shadow: 0 6px 0 #3f2816; }
+#tela-loja .painel h2 { margin-bottom: 12px; }
+.loja-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.loja-moedas { font-size: 24px; font-weight: var(--peso-botao); font-variant-numeric: tabular-nums; }
+.loja-save { max-width: 60%; height: 40px; padding: 0 14px; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--creme-suave); background: var(--madeira); border: 1px solid var(--borda); border-radius: 10px; cursor: pointer; }
+.loja-save:hover, .loja-save:focus-visible { color: var(--creme); border-color: var(--borda-forte); outline: none; }
+.item-loja img { inset: 4% 14% auto; width: 72%; height: 66%; }
+.item-pe { position: absolute; inset: auto 0 0; display: grid; gap: 1px; padding: 5px 8px 6px; text-align: center; background: rgba(40, 26, 14, 0.5); border-top: 3px solid var(--cor); }
+.item-pe b { font-size: 15px; font-weight: var(--peso-botao); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-pe small { font-size: 14px; color: #ffe2a8; font-variant-numeric: tabular-nums; }
+.item-loja.vestido .item-pe small { color: #a6e59a; }
+.item-tag { position: absolute; left: 50%; top: 33%; transform: translate(-50%, -50%); padding: 4px 18px; font-size: 26px; font-weight: var(--peso-titulo); color: #1d150e; border-radius: 999px; }
+.loja-pe { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding-top: 14px; }
+.loja-pe p { margin: 0; }
+.loja-nome { display: block; font-size: 22px; line-height: 1.15; }
+.loja-raridade { font-size: 16px; color: var(--cor); }
+.loja-acao { min-width: 8em; }
+.loja-acao:disabled { opacity: 0.5; cursor: default; }
+.loja-aviso { grid-column: 1 / -1; min-height: 2.6em; font-size: 15px; line-height: 1.3; color: var(--creme-suave); }
+.loja-aviso[data-erro] { color: #ffc9a8; }
+.toque #tela-loja .painel h2 { position: absolute; margin: 0; line-height: 38px; }
+.toque .loja-topo { margin: 0 0 8px; justify-content: flex-end; min-height: 38px; }
+.toque .loja-moedas { font-size: 19px; }
+.toque .loja-save { height: 38px; font-size: 14px; }
+.toque .loja-pe { padding-top: 8px; }
+.toque .loja-nome { font-size: 18px; }
+.toque .loja-raridade { font-size: 14px; }
+.toque .loja-acao { height: 44px; min-width: 7em; font-size: 17px; }
+.toque .loja-aviso { font-size: 13px; min-height: 1.3em; }
 .toque .menu button:is([data-acao="admin"], [data-pausa="admin"]) { font-size: clamp(18px, 5dvh, 26px); }
 /* o painel admin tem muitas abas: elas rolam para o lado em vez de alargar o painel */
 .toque :is(#tela-config, #tela-perfil, #tela-admin) { grid-template-columns: minmax(0, 1fr); }
