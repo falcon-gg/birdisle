@@ -53,4 +53,9 @@ Todas CC0 (domínio público), conferido na página de cada uma.
 | `musica/abuse-party-sector.mp3` | Aurora | "Party Sector", de Joth | https://opengameart.org/content/party-sector |
 | `musica/abuse-the-rush.mp3` | Último minuto | "The Rush", de tebruno99 | https://opengameart.org/content/the-rush |
 | `musica/abuse-funky-victory.mp3` | Campeão e fogos | "Funky Victory Loop", de Archonic | https://opengameart.org/content/funky-victory-loop |
+| `musica/abuse-nightclub.mp3` | Tag FESTA | "1-UP Nightclub", de neonarkade | https://opengameart.org/content/1-up-nightclub |
+| `musica/abuse-dance-field.mp3` | Competição de espécies | "Dance field", de Centurion_of_war | https://opengameart.org/content/dance-field |
+| `musica/abuse-disco-bits.mp3` | Chuva de gemas | "Disco Bits", de iamoneabe | https://opengameart.org/content/disco-bits |
+| `musica/abuse-sewer.ogg` | Competição do mais pesado | "Sewer Nightclub", de section31 | https://opengameart.org/content/sewer-nightclub |
+| `musica/abuse-midnight.mp3` | Tempo de conversa | "Midnight Cruiser", de Zane Little Music | https://opengameart.org/content/midnight-cruiser |
 | `musica/abuse-funky-house.mp3` | Drop final | "Funky House", de Of Far Different Nature | https://opengameart.org/content/funky-house |

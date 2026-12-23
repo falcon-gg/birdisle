@@ -1477,3 +1477,44 @@ body.toque {
 /* drop na tela: o placar encolhe para os dois caberem */
 .toque :has(> #drop:not([hidden])) > #torneio :is(.torneio-lista, .torneio-eu) { display: none; }
 @media (max-width: 760px), (max-height: 420px) { .show-partes li { grid-template-columns: 1fr auto; } .show-partes span { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Gemas, pacotes, quiz e anúncio do painel */
+.ui-gema { display: inline-block; width: 1em; height: 0.9em; margin-right: 0.3em; vertical-align: -0.08em; flex: none; background: url("assets/ui/gema.png") center / contain no-repeat; image-rendering: pixelated; }
+button.loja-moedas { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-family: inherit; color: var(--creme); background: var(--madeira); border: 1px solid #35d06c; border-radius: 12px; cursor: pointer; }
+button.loja-moedas:disabled { cursor: default; border-color: var(--borda); font-size: 17px; }
+.loja-mais { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--borda); font-size: 16px; color: #8af0ad; }
+.loja-acao[hidden], .item-loja[hidden] { display: none; }
+a.loja-acao { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.toque button.loja-moedas { min-height: 40px; padding: 0 10px; }
+.toque .loja-mais { font-size: 14px; margin-left: 8px; padding-left: 8px; }
+.admin-anuncio { margin: 10px 0 4px; }
+.admin-anuncio #an-texto { flex: 1 1 260px; }
+.admin-anuncio [hidden] { display: none; }
+.itens-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.item-admin { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; text-align: center; background: rgba(40, 26, 14, 0.45); border: 1px solid #35d06c; border-radius: 12px; }
+.item-admin.guardado { border-color: var(--borda); }
+.item-admin > :is(img, b, small, label) { grid-column: 1 / -1; }
+.item-admin img { width: 96px; height: 96px; margin: 0 auto; object-fit: contain; }
+.item-admin small { font-size: 14px; }
+.item-admin label { display: flex; align-items: center; justify-content: center; }
+.item-admin .campo { width: 6em; min-width: 0; flex: none; }
+.item-admin .botao-pequeno { padding-inline: 6px; }
+#quiz { position: absolute; left: 50%; top: 27vh; z-index: 7; width: min(560px, 92vw); padding: 16px 20px 18px; translate: -50% 0; background: rgba(40, 26, 14, 0.9); border: 1px solid #35d06c; border-radius: 18px; pointer-events: auto; }
+#quiz[hidden] { display: none; }
+#quiz header { display: flex; justify-content: space-between; font-size: 17px; color: #8af0ad; }
+#quiz header b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.quiz-pergunta { margin: 8px 0 12px; font-size: 22px; line-height: 1.25; text-wrap: balance; }
+.quiz-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quiz-opcoes button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; font: inherit; font-size: 17px; text-align: left; color: var(--creme); background: var(--madeira); border: 1px solid var(--borda); border-radius: 12px; cursor: pointer; touch-action: manipulation; }
+.quiz-opcoes button:active { scale: 0.98; }
+.quiz-opcoes kbd { flex: none; font: inherit; color: #f2c14e; }
+.quiz-opcoes button:disabled { opacity: 0.55; cursor: default; }
+.quiz-opcoes button.escolhida { opacity: 1; border-color: #f2c14e; }
+.quiz-opcoes button.certa { background: #1d7a45; border-color: #6df29a; }
+.quiz-opcoes button.errada { background: #7c2f24; border-color: #ff8f6b; }
+.toque #quiz { top: 104px; width: min(440px, 56vw); padding: 10px 14px 12px; }
+.toque #quiz header { font-size: 14px; }
+.toque .quiz-pergunta { font-size: 16px; margin: 4px 0 8px; }
+.toque .quiz-opcoes button { min-height: 44px; font-size: 14px; padding: 4px 10px; }
+.toque .quiz-opcoes kbd { display: none; }
+.toque:has(#quiz:not([hidden])) #anuncio .anuncio-texto { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

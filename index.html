@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=99acaf82">
+  <link rel="stylesheet" href="styles.css?v=c52c8b7f">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -76,7 +76,7 @@
     <div class="painel">
       <h2>LOJA</h2>
       <div class="loja-topo">
-        <span class="loja-moedas" aria-label="Suas moedas"></span>
+        <button class="loja-moedas" type="button" aria-label="Suas gemas. Ver pacotes"></button>
         <button class="loja-save" type="button" title="Trocar de save"></button>
       </div>
       <div class="grade" aria-label="Itens"></div>
@@ -126,6 +126,12 @@
         <button type="button" role="tab" data-aba-admin="historico">Histórico</button>
         <button type="button" role="tab" data-aba-admin="gigante" hidden>Giant Owner</button>
       </div>
+      <form class="linha-acao admin-anuncio" id="admin-anuncio">
+        <input class="campo" id="an-texto" maxlength="200" placeholder="Anúncio: digite e aperte Enter" autocomplete="off" enterkeyhint="send" aria-label="Anúncio para todos">
+        <select class="campo" id="an-modo" aria-label="Quando"><option value="agora">Agora</option><option value="programado">Programado</option></select>
+        <input class="campo" type="datetime-local" id="an-hora" aria-label="Dia e hora" hidden>
+        <button class="botao-pequeno" type="submit">Enviar</button>
+      </form>
       <div class="config-corpo" id="admin-corpo"></div>
       <p class="admin-status" aria-live="polite"></p>
     </div>
@@ -216,11 +222,16 @@
     <div id="relogio" aria-label="Hora do dia"><span class="icone" aria-hidden="true">☀️</span><span class="hora">09:30</span></div>
     <p id="aviso" aria-live="polite"></p>
     <section id="torneio" hidden aria-label="Torneio de pesca">
-      <header><span>Torneio de pesca</span><b class="torneio-tempo"></b></header>
+      <header><span class="torneio-nome"></span><b class="torneio-tempo"></b></header>
       <ol class="torneio-lista"></ol>
       <p class="torneio-eu"></p>
     </section>
     <div id="emotes" hidden role="group" aria-label="Emotes"></div>
+    <section id="quiz" hidden aria-label="Quiz">
+      <header><span class="quiz-premio"></span><b class="quiz-tempo"></b></header>
+      <p class="quiz-pergunta"></p>
+      <div class="quiz-opcoes"></div>
+    </section>
     <div id="drop" hidden role="alert">
       <span class="drop-titulo">DROP!</span>
       <span class="drop-item"></span>
@@ -280,6 +291,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=cb3e9a0a"></script>
+  <script type="module" src="game.js?v=97b985c6"></script>
 </body>
 </html>
