@@ -1763,3 +1763,20 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 .disputa-peixe[hidden] { display: none; }
 .torneio-lista .eu { color: #f2c14e; }
 .toque .disputa-peixe { width: 60px; margin: 2px auto -4px; }
+
+/* Mural de fotos do diário */
+.diario-corpo.fotos { overflow-y: auto; }
+.mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; align-content: start; }
+.mural .ui-nota { grid-column: 1 / -1; text-align: left; margin: 0; }
+.mural-foto { display: flex; flex-direction: column; padding: 6px 6px 8px; font: inherit; font-size: 15px; color: var(--creme); text-align: center; background: var(--cartao); border: 0; border-radius: var(--r-m); cursor: pointer; }
+.mural-foto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+.mural-foto:focus-visible { outline: 2px solid var(--destaque-claro); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .mural-foto:hover { background: rgba(255, 236, 205, 0.16); } }
+.mural.aberta { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.mural-grande { flex: 1; min-height: 0; width: 100%; object-fit: contain; border-radius: var(--r-m); }
+.mural-pe { flex: none; display: flex; align-items: center; gap: 8px; }
+.mural-pe p { flex: 1; min-width: 0; margin: 0; font-size: 16px; }
+.toque .mural { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.mural-foto span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.foto-botoes .botao-pequeno.secundario { background: var(--hud); border: var(--hud-borda); }
+body:not(.toque) .diario-aba { padding: 0 15px; }
