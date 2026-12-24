@@ -1693,3 +1693,17 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 /* número da versão, no canto do menu: os amigos conferem se estão iguais */
 #versao { position: absolute; right: 22px; bottom: 16px; margin: 0; font-size: 15px; color: var(--creme-suave); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); pointer-events: none; }
 .toque #versao { right: calc(var(--lado-d) + 4px); bottom: 10px; font-size: 13px; }
+
+/* celular baixo (Safari com a barra aparecendo): o microfone vai para baixo do relógio, senão cobre as tarefas */
+@media (max-height: 365px) {
+  .toque #selo-voz { left: auto; right: var(--lado-d); top: calc(var(--topo) + 46px); bottom: auto; }
+  .toque #tela-loja .painel { width: 52vw; }
+  .toque #tela-loja .grade { grid-template-columns: repeat(3, 1fr); }
+  .toque #tela-loja .card { height: 96px; }
+  .toque .loja-nome, .toque .loja-raridade { display: inline; margin-right: 8px; }
+  .toque .loja-pe { padding-top: 4px; gap: 2px 14px; }
+  .toque .loja-acao { height: 40px; }
+  .toque .loja-gift { margin-top: 0; min-height: 40px; }
+}
+.toque .config-corpo .linha-com-nota .nota { margin-top: 2px; }
+.toque #tela-jogo:has(#dialogo-npc:not([hidden])) #missao-hud { visibility: hidden; } /* a conversa ocupa esse lugar */
