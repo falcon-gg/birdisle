@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=3a171bdf">
+  <link rel="stylesheet" href="styles.css?v=6f19f94c">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -164,7 +164,7 @@
     <form id="form-entrar" class="entrar-sala" autocomplete="off">
       <label for="codigo-sala">Código da sala do amigo</label>
       <div class="linha-codigo">
-        <input id="codigo-sala" maxlength="8" spellcheck="false" placeholder="ABCDE" aria-label="Código da sala">
+        <input id="codigo-sala" maxlength="8" spellcheck="false" placeholder="ACDEF" aria-label="Código da sala">
         <button type="submit" data-multi="entrar">Entrar</button>
       </div>
     </form>
@@ -173,10 +173,11 @@
 
   <!-- Pausa (ESC durante a partida) -->
   <section id="tela-pausa" class="tela" aria-label="Pausa">
-    <button id="sala" type="button" title="Clique para copiar o código" data-ativo="nao"><span class="rotulo">Sala</span> <span class="codigo">-----</span> <span class="jogadores">1 jogador</span></button>
+    <button id="sala" type="button" title="Mandar o convite" data-ativo="nao"><span class="rotulo">Sala</span> <span class="codigo">-----</span> <span class="jogadores">1 jogador</span></button>
     <h1 class="titulo titulo-medio">Pausa</h1>
     <nav class="menu">
       <button type="button" data-pausa="continuar"><span class="marcador" aria-hidden="true"></span>Continuar</button>
+      <button type="button" data-pausa="convidar" hidden><span class="marcador" aria-hidden="true"></span>Convidar amigo</button>
       <button type="button" data-pausa="foto"><span class="marcador" aria-hidden="true"></span>Modo foto</button>
       <button type="button" data-pausa="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
       <button type="button" data-pausa="admin" hidden><span class="marcador" aria-hidden="true"></span>Painel admin</button>
@@ -300,6 +301,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=9b9ec846"></script>
+  <script type="module" src="game.js?v=a88b4a64"></script>
 </body>
 </html>
