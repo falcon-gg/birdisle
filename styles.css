@@ -494,7 +494,7 @@ kbd {
   border-radius: var(--r-g); backdrop-filter: blur(10px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
 }
 .login-passo { display: flex; flex-direction: column; gap: 12px; }
-.login-passo[hidden] { display: none; }
+.login-passo[hidden], .login-passo [hidden] { display: none; }
 .login-dica { margin: 0; font-size: 16px; line-height: 1.35; color: var(--creme); }
 #campo-nick, .campo {
   height: 52px; padding: 0 18px; font: inherit; font-size: 20px; color: var(--creme); letter-spacing: 0.04em;
@@ -561,14 +561,21 @@ body[data-estado="perfil"] #escurecer, body[data-estado="admin"] #escurecer, bod
 
 /* ------------------------------------------------ anúncio, drop e emergência */
 #anuncio {
-  position: fixed; left: 50%; top: 5vh; z-index: 30; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: min(760px, 90vw);
-  padding: 14px 28px; background: var(--alerta); border: 1px solid #f2c14e; border-radius: var(--r-m);
-  backdrop-filter: blur(6px); text-align: center; animation: entrar-anuncio 0.4s var(--ease);
+  position: fixed; left: 50%; top: max(76px, 9vh); z-index: 30; transform: translateX(-50%); pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; max-width: min(860px, 64vw);
+  animation: entrar-anuncio 0.4s var(--ease);
+  --contorno: #14182e;
+  text-shadow: 2px 0 var(--contorno), -2px 0 var(--contorno), 0 2px var(--contorno), 0 -2px var(--contorno), 1.5px 1.5px var(--contorno), -1.5px 1.5px var(--contorno), 1.5px -1.5px var(--contorno), -1.5px -1.5px var(--contorno), 0 4px 6px rgba(10, 14, 34, 0.45);
 }
-#anuncio[hidden] { display: none; }
-.anuncio-de { font-size: 14px; letter-spacing: 0.2em; color: #f2c14e; }
-.anuncio-texto { font-size: clamp(20px, 2.2vw, 30px); }
+#anuncio[hidden], #anuncio canvas[hidden] { display: none; }
+#anuncio canvas { flex: none; width: 168px; height: 168px; margin: -20px -26px -16px -20px; }
+#anuncio > div { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+#anuncio .anuncio-de { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.1; letter-spacing: 0.02em; color: #ffcf3f; }
+#anuncio .anuncio-texto { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; color: #fff; overflow-wrap: anywhere; }
+.toque #anuncio { top: calc(var(--topo) + 40px); max-width: 46vw; }
+.toque #anuncio canvas { width: 104px; height: 104px; margin: -10px -14px -8px -12px; }
+.toque #anuncio .anuncio-de { font-size: 19px; }
+.toque #anuncio .anuncio-texto { font-size: 17px; }
 @keyframes entrar-anuncio { from { opacity: 0; transform: translate(-50%, -12px); } }
 #drop {
   position: absolute; right: 3vw; bottom: 16vh; z-index: 6; display: grid; gap: 6px; justify-items: start;
@@ -1219,7 +1226,7 @@ dialog.bolsa .lembrancas img { width: 78%; image-rendering: pixelated; pointer-e
 
 /* ================================================================ celular (site)
    body.toque só existe quando o ponteiro principal é o dedo (toque.js). No PC nada disto vale. */
-[data-login="voltar"], .sair-timao, #gire { display: none; }
+.sair-timao, #gire { display: none; }
 body.toque {
   --lado-e: max(18px, env(safe-area-inset-left, 0px)); --lado-d: max(18px, env(safe-area-inset-right, 0px));
   --pe: max(14px, env(safe-area-inset-bottom, 0px)); --topo: max(12px, env(safe-area-inset-top, 0px));
@@ -1372,7 +1379,6 @@ body.toque {
 .toque #selo-conta { position: absolute; right: var(--lado-d); top: var(--topo); margin: 0; font-size: 14px; }
 .toque :is(.botao-voltar, #voltar), .toque :is(#tela-saves, #tela-config, #tela-perfil, #tela-admin, #tela-multi) .botao-voltar { left: var(--lado-e); top: var(--topo); width: 44px; height: 44px; border-radius: var(--r-m); }
 .toque :is(.botao-voltar, #voltar) svg { width: 24px; height: 24px; }
-.toque [data-login="voltar"] { display: grid; }
 .toque :is(#tela-config, #tela-perfil, #tela-admin) { padding: 10px calc(var(--lado-d) + 48px) 10px calc(var(--lado-e) + 48px); }
 .toque .config-painel { width: 100%; max-height: calc(100dvh - 20px); padding: 12px 18px; border-radius: var(--r-g); }
 .toque .config-painel h2 { font-size: 26px; margin-bottom: 8px; }
@@ -1489,21 +1495,55 @@ body.toque {
 .loja-save { max-width: 60%; height: 40px; padding: 0 14px; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--creme-suave); background: var(--madeira); border: 1px solid var(--borda); border-radius: var(--r-m); cursor: pointer; }
 .loja-save:hover, .loja-save:focus-visible { color: var(--creme); border-color: var(--borda-forte); outline: none; }
 .item-loja img { inset: 4% 14% auto; width: 72%; height: 66%; }
-.item-pacote { grid-column: span 2; }
-.item-pacote img { object-fit: contain; }
-.item-selo { position: absolute; z-index: 1; left: 8px; top: 8px; padding: 2px 10px; font-size: 14px; font-weight: var(--peso-botao); color: #2a1a0e; background: var(--cor); border-radius: 999px; }
 .item-pe { position: absolute; inset: auto 0 0; display: grid; gap: 1px; padding: 5px 8px 6px; text-align: center; background: rgba(40, 26, 14, 0.5); border-top: 3px solid var(--cor); }
 .item-pe b { font-size: 15px; font-weight: var(--peso-botao); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item-pe small { font-size: 14px; color: #ffe2a8; font-variant-numeric: tabular-nums; }
 .item-loja.vestido .item-pe small { color: #a6e59a; }
 .item-tag { position: absolute; left: 50%; top: 33%; transform: translate(-50%, -50%); padding: 4px 18px; font-size: 26px; font-weight: var(--peso-titulo); color: #1d150e; border-radius: 999px; }
+/* separar por categoria ou raridade: na loja e na aba Itens de Personalizar */
+.abas:has([data-aba="itens"]) { grid-template-columns: repeat(3, 1fr); }
+#guarda-roupa { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#guarda-roupa[hidden], .nos-itens :is(#ficha-voo, #grade), .itens-filtro[hidden], .itens-titulo[hidden], .item-loja[hidden], .itens-ficha[hidden] { display: none; }
+.itens-filtro { flex: none; display: grid; gap: 8px; margin-bottom: 12px; }
+.itens-modo { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; background: var(--cartao); border-radius: var(--r-m); }
+.itens-modo button { height: 34px; padding: 0 10px; font-size: 16px; color: var(--creme-suave); background: none; border: 0; border-radius: 9px; cursor: pointer; }
+.itens-modo button[aria-pressed="true"] { color: #fff6e4; background: var(--destaque); }
+.itens-fichas { display: flex; flex-wrap: wrap; gap: 6px; }
+.itens-ficha { flex: none; height: 32px; padding: 0 12px; font-size: 15px; color: var(--cor, var(--creme)); background: var(--madeira); border: 1px solid var(--borda); border-radius: 999px; cursor: pointer; }
+.itens-ficha[aria-pressed="true"] { color: #2a1a0e; background: var(--cor, var(--creme)); border-color: transparent; }
+:is(.itens-ficha, .itens-modo button):focus-visible { outline: 2px solid var(--creme); outline-offset: 1px; }
+.itens-titulo { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 4px 0 -4px; font-size: 20px; line-height: 1.1; color: var(--cor, var(--creme)); text-shadow: var(--sombra-texto); }
+.itens-titulo::after { content: ""; flex: 1; height: 2px; background: currentColor; opacity: 0.3; }
+.itens-titulo small { font-size: 15px; font-weight: var(--peso-texto); opacity: 0.8; }
+.item-raro { position: absolute; z-index: 1; left: 6px; top: 6px; padding: 1px 8px 2px; font-size: 13px; line-height: 1.25; font-weight: var(--peso-botao); color: #24170c; background: var(--cor); border-radius: 6px; }
+#guarda-roupa .item-loja:not(.meu) > img { filter: saturate(0.45) brightness(0.8); }
+
+/* pacote: vitrine larga, com o pássaro vestido e a foto de cada item */
+.item-pacote { grid-column: 1 / -1; height: 176px; display: grid; grid-template-columns: 38% 1fr; text-align: left; border-color: var(--cor); background: #3a2618; }
+.item-pacote:is(:hover, :focus-visible, .selecionado) { border-color: var(--creme); background: #4a3120; }
+.pacote-palco { position: relative; overflow: hidden; background: var(--cor); }
+.pacote-palco::before { content: ""; position: absolute; inset: -40%; background: repeating-conic-gradient(rgba(255, 255, 255, 0.26) 0 15deg, transparent 15deg 30deg); }
+.pacote-palco::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(36, 22, 12, 0.55)); }
+.pacote-palco img { inset: 4%; width: 92%; height: 92%; z-index: 1; }
+.pacote-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 10px 14px; }
+.pacote-info .item-raro { position: static; }
+.pacote-info b { max-width: 100%; font-size: 23px; line-height: 1.05; font-weight: var(--peso-titulo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pacote-itens { display: flex; gap: 6px; }
+.pacote-casa { position: relative; width: 48px; height: 48px; background: rgba(255, 236, 205, 0.12); border-bottom: 3px solid var(--cor); border-radius: 8px; }
+.pacote-casa img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); opacity: 1; }
+.pacote-casa.meu::after { content: ""; position: absolute; right: 3px; top: 1px; width: 5px; height: 10px; border: solid #8af0ad; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.pacote-info small { display: flex; align-items: center; font-size: 19px; font-weight: var(--peso-botao); color: #ffe2a8; font-variant-numeric: tabular-nums; }
+.pacote-info small s { margin-left: 10px; font-size: 15px; font-weight: var(--peso-texto); color: var(--creme-suave); }
+.item-loja.vestido .pacote-info small { color: #a6e59a; }
+.pacote-desconto { position: absolute; z-index: 2; right: 0; top: 0; padding: 4px 12px 5px; font-size: 18px; font-weight: var(--peso-titulo); color: #173a1f; background: #8af0ad; border-radius: 0 0 0 var(--r-m); }
+.pacote-desconto[hidden] { display: none; }
 .loja-pe { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding-top: 14px; }
 .loja-pe p { margin: 0; }
 .loja-nome { display: block; font-size: 22px; line-height: 1.15; }
 .loja-raridade { font-size: 16px; color: var(--cor); }
 .loja-acao { min-width: 8em; }
 .loja-acao:disabled { opacity: 0.5; cursor: default; }
-.loja-aviso { grid-column: 1 / -1; min-height: 2.6em; font-size: 15px; line-height: 1.3; color: var(--creme-suave); }
+.loja-aviso { grid-column: 1 / -1; min-height: 1.3em; font-size: 15px; line-height: 1.3; color: var(--creme-suave); }
 .loja-aviso[data-erro] { color: #ffc9a8; }
 .toque #tela-loja .painel h2 { position: absolute; margin: 0; line-height: 38px; }
 .toque .loja-topo { margin: 0 0 8px; justify-content: flex-end; min-height: 38px; }
@@ -1514,6 +1554,26 @@ body.toque {
 .toque .loja-raridade { font-size: 14px; }
 .toque .loja-acao { height: 44px; min-width: 7em; font-size: 17px; }
 .toque .loja-aviso { font-size: 13px; min-height: 1.3em; }
+.toque :is(#tela-loja, #tela-custom.nos-itens) .painel { width: 52vw; }
+.toque :is(#tela-loja, #guarda-roupa) .grade { grid-template-columns: repeat(3, 1fr); }
+.toque #tela-custom.nos-itens h2 { display: none; }
+.toque .itens-filtro { grid-template-columns: auto minmax(0, 1fr); align-items: center; margin-bottom: 6px; }
+.toque .itens-modo button { height: 34px; padding: 0 9px; font-size: 14px; }
+.toque .itens-fichas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior: contain; }
+.toque .itens-fichas::-webkit-scrollbar { display: none; }
+.toque .itens-fichas { padding-right: 24px; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.toque .itens-ficha { height: 40px; padding: 0 10px; font-size: 14px; }
+.toque .item-loja > img { height: 54%; }
+.toque .item-pe b { font-size: 13px; letter-spacing: 0; }
+.toque .itens-titulo { font-size: 17px; margin: 2px 0 -2px; }
+.toque .item-raro { font-size: 11px; padding: 1px 6px; left: 4px; top: 4px; }
+.toque .item-pacote { height: 118px; grid-template-columns: 34% 1fr; }
+.toque .pacote-info { gap: 3px; padding: 4px 12px; }
+.toque .pacote-info b { font-size: 19px; }
+.toque .pacote-casa { width: 34px; height: 34px; }
+.toque .pacote-info small { font-size: 17px; }
+.toque :is(#tela-loja, #guarda-roupa) .loja-aviso { min-height: 0; }
+.toque .loja-aviso:empty { display: none; }
 .toque .menu button:is([data-acao="admin"], [data-pausa="admin"]) { font-size: clamp(18px, 5dvh, 26px); }
 /* o painel admin tem muitas abas: elas rolam para o lado em vez de alargar o painel */
 .toque :is(#tela-config, #tela-perfil, #tela-admin) { grid-template-columns: minmax(0, 1fr); }
@@ -1590,6 +1650,7 @@ a.loja-acao { display: inline-flex; align-items: center; justify-content: center
 .toque .quiz-pergunta { font-size: 16px; margin: 4px 0 8px; }
 .toque .quiz-opcoes button { min-height: 44px; font-size: 14px; padding: 4px 10px; }
 .toque .quiz-opcoes kbd { display: none; }
+.toque:has(#quiz:not([hidden])) #anuncio canvas { width: 56px; height: 56px; }
 .toque:has(#quiz:not([hidden])) #anuncio .anuncio-texto { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* gift card na loja */
@@ -1662,16 +1723,26 @@ body.fotografando #tela-jogo > *:not(#modo-foto):not(#controles-mobile) { opacit
   .tesouro-onde { margin: 4px 0 0; font-size: 19px; }
 }
 
-/* Música do YouTube no Adm Abuse: o player oficial precisa de 200 x 200 px à mostra, sem nada por cima */
-#janela-youtube { position: fixed; right: max(16px, env(safe-area-inset-right)); top: 84px; z-index: 2147483000; width: 200px; border-radius: 10px; overflow: hidden; background: #2b1b10; color: var(--creme); font: 15px "Pixelify Sans", sans-serif; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
-#janela-youtube > div:first-child { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 10px; }
-#janela-youtube span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-#janela-youtube button { width: 26px; height: 26px; border: 0; border-radius: 7px; background: #4a3424; color: inherit; font: inherit; line-height: 1; cursor: pointer; touch-action: manipulation; }
-#janela-youtube button:active { transform: scale(0.94); }
-#janela-youtube .yt-corpo { width: 200px; height: 200px; display: grid; place-items: center; }
-#janela-youtube iframe, #yt-previa iframe { display: block; width: 200px; height: 200px; border: 0; }
-.toque #janela-youtube { top: var(--topo); right: auto; left: var(--lado-e, 12px); }
-body.toque:has(#janela-youtube) #missao-hud { visibility: hidden; }
+/* Música do YouTube no Adm Abuse: o player oficial vai para cima do telão pelo transform (telao.js), sem nada por cima.
+   Fora do telão ele fica pausado e invisível. */
+#video-telao { visibility: hidden; position: fixed; right: max(16px, env(safe-area-inset-right)); top: 84px; z-index: 2147483000; color: var(--creme); font: 15px "Pixelify Sans", sans-serif; }
+#video-telao.no-telao { visibility: visible; }
+#video-telao > div:first-child { display: flex; align-items: center; gap: 4px; width: 200px; padding: 4px 4px 4px 10px; border-radius: 10px; background: #2b1b10; }
+#video-telao span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#video-telao button { width: 26px; height: 26px; border: 0; border-radius: 7px; background: #4a3424; color: inherit; font: inherit; line-height: 1; cursor: pointer; touch-action: manipulation; }
+#video-telao button:active { transform: scale(0.94); }
+#video-telao .yt-corpo { position: fixed; left: 0; top: 0; width: 640px; height: 360px; transform-origin: 0 0; background: #000; }
+#video-telao iframe { display: block; width: 640px; height: 360px; border: 0; }
+#yt-previa iframe { display: block; width: 200px; height: 200px; border: 0; }
+.toque #video-telao { top: var(--topo); right: auto; left: var(--lado-e, 12px); }
+.toque #video-telao > div:first-child { width: auto; padding: 0; background: none; }
+.toque #video-telao span { display: none; }
+body.toque:has(#video-telao.no-telao) #missao-hud { visibility: hidden; }
+body.toque:has(#video-telao.no-telao):has(#aviso.visivel) #hotbar { opacity: 0; } /* o aviso curto passa por ali */
+/* no celular o vídeo ocupa a esquerda e o anúncio vai para a coluna da direita */
+.toque:has(#video-telao.no-telao) #anuncio { left: auto; right: var(--lado-d); top: calc(var(--topo) + 46px); transform: none; animation: none; width: 200px; max-width: 200px; gap: 0; }
+.toque:has(#video-telao.no-telao) #anuncio canvas { width: 72px; height: 72px; margin: -8px -8px -6px -10px; }
+.toque:has(#video-telao.no-telao) #anuncio .anuncio-texto { font-size: 14px; }
 dialog.bolsa > button.segurar { float: none; width: 100%; height: auto; aspect-ratio: auto; padding: 8px 12px; margin: 0 0 8px; font-size: 17px; background: var(--dourado-fundo, #b98a55); color: #fff6e2; }
 dialog.bolsa > button.segurar:disabled { background: rgba(255, 222, 160, 0.09); color: var(--creme-suave); cursor: default; }
 .toque dialog.bolsa > button.segurar { min-height: 44px; }
@@ -1747,11 +1818,13 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
   .toque #botao-gestos:not([hidden]) { left: auto; right: calc(var(--lado-d) + 56px); top: calc(var(--topo) + 46px); bottom: auto; }
   .toque #tela-loja .painel { width: 52vw; }
   .toque #tela-loja .grade { grid-template-columns: repeat(3, 1fr); }
-  .toque #tela-loja .card { height: 96px; }
+  .toque #tela-loja .card:not(.item-pacote) { height: 96px; }
   .toque .loja-nome, .toque .loja-raridade { display: inline; margin-right: 8px; }
   .toque .loja-pe { padding-top: 4px; gap: 2px 14px; }
   .toque .loja-acao { height: 40px; }
-  .toque .loja-gift { margin-top: 0; min-height: 40px; }
+  .toque .loja-gift { margin-top: 0; min-height: 28px; }
+  .toque .loja-gift .botao-texto { position: relative; min-height: 28px; padding-block: 0; }
+  .toque .loja-gift .botao-texto::after { content: ""; position: absolute; inset: -4px 0 -10px; } /* o dedo acerta mais do que se vê */
 }
 .toque .config-corpo .linha-com-nota .nota { margin-top: 2px; }
 .toque #tela-jogo:has(#dialogo-npc:not([hidden])) #missao-hud { visibility: hidden; } /* a conversa ocupa esse lugar */

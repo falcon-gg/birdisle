@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=9f285ea9">
+  <link rel="stylesheet" href="styles.css?v=5ac514c8">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -30,12 +30,10 @@
 
   <!-- Entrada (e-mail e senha + nickname) -->
   <section id="tela-login" class="tela" aria-label="Entrar">
-    <button class="botao-voltar" data-login="voltar" type="button" aria-label="Voltar">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
     <h1 class="titulo">Bird Isle</h1>
     <div class="login-painel">
       <form class="login-passo" data-passo="entrar" autocomplete="on">
+        <p class="login-dica" data-login="dica">Entre na sua conta para jogar.</p>
         <input id="campo-email" class="campo" type="email" autocomplete="email" spellcheck="false" placeholder="E-mail" aria-label="E-mail">
         <input id="campo-senha" class="campo" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha">
         <input id="campo-senha2" class="campo" type="password" autocomplete="new-password" placeholder="Repita a senha" aria-label="Repita a senha" hidden>
@@ -47,6 +45,10 @@
         <input id="campo-nick" maxlength="16" spellcheck="false" placeholder="Escolher nickname" aria-label="Nickname">
         <button type="submit" class="botao-principal">Continuar</button>
       </form>
+      <div class="login-passo" data-passo="parou" hidden>
+        <button type="button" class="botao-principal" data-login="de-novo">Tentar de novo</button>
+        <button type="button" class="botao-principal" data-login="launcher">Voltar ao launcher</button>
+      </div>
       <p class="login-status" aria-live="polite"></p>
     </div>
   </section>
@@ -81,6 +83,7 @@
         <button class="loja-moedas" type="button" aria-label="Suas gemas. Ver pacotes"></button>
         <button class="loja-save" type="button" title="Trocar de save"></button>
       </div>
+      <div class="itens-filtro"></div>
       <div class="grade" aria-label="Itens"></div>
       <div class="loja-pe">
         <p><b class="loja-nome"></b><span class="loja-raridade"></span></p>
@@ -225,9 +228,19 @@
       <div class="abas" role="tablist">
         <button type="button" role="tab" data-aba="passaro" class="ativa" aria-selected="true">Pássaro</button>
         <button type="button" role="tab" data-aba="variacao" aria-selected="false">Variação</button>
+        <button type="button" role="tab" data-aba="itens" aria-selected="false">Itens</button>
       </div>
       <div id="ficha-voo" aria-label="Como este pássaro voa"></div>
       <div id="grade" class="grade" role="listbox" aria-label="Escolha"></div>
+      <div id="guarda-roupa" hidden>
+        <div class="itens-filtro"></div>
+        <div class="grade" aria-label="Itens"></div>
+        <div class="loja-pe">
+          <p><b class="loja-nome"></b><span class="loja-raridade"></span></p>
+          <button class="botao-principal loja-acao" type="button"></button>
+          <p class="loja-aviso" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -315,7 +328,7 @@
     <div id="escolher-peixe" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Escolher peixe"></div>
   </section>
 
-  <div id="anuncio" hidden role="status" aria-live="assertive"><span class="anuncio-de">ANÚNCIO</span><span class="anuncio-texto"></span></div>
+  <div id="anuncio" hidden role="status" aria-live="assertive"><canvas aria-hidden="true" hidden></canvas><div><span class="anuncio-de"></span><span class="anuncio-texto"></span></div></div>
   <div id="emergencia" hidden role="alert"><strong>MODO DE EMERGÊNCIA</strong> <span class="emergencia-texto"></span></div>
   <section id="filme" aria-label="A viagem" hidden>
     <div id="filme-preto"></div>
@@ -324,6 +337,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=07b85d0c"></script>
+  <script type="module" src="game.js?v=ed996f6d"></script>
 </body>
 </html>
