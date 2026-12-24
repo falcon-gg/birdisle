@@ -1707,3 +1707,16 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 }
 .toque .config-corpo .linha-com-nota .nota { margin-top: 2px; }
 .toque #tela-jogo:has(#dialogo-npc:not([hidden])) #missao-hud { visibility: hidden; } /* a conversa ocupa esse lugar */
+
+/* desafio do dia, no alto da aba Tarefas */
+.desafio { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--cartao); border-radius: var(--r-m); }
+.desafio-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.desafio-topo strong { font-size: 19px; font-weight: var(--peso-botao); }
+.desafio-topo span { font-size: 15px; color: #ffd98a; white-space: nowrap; }
+.desafio-meta { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.desafio-marca { flex: none; width: 14px; height: 14px; border: 2px solid rgba(246, 234, 210, 0.45); }
+.desafio-texto { flex: 1; min-width: 0; }
+.desafio-conta { color: var(--creme-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.feita .desafio-marca { background: #8fdc7a; border-color: #8fdc7a; }
+.feita .desafio-conta { color: #a6e59a; }
+.desafio .ui-nota { margin: 2px 0 0; }
