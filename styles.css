@@ -1486,15 +1486,16 @@ body.toque {
 .toque .config-abas { justify-content: flex-start; }
 
 /* Adm Abuse: torneio, roda de emotes e lista do show */
-#torneio { position: absolute; right: 3vw; top: 13vh; z-index: 6; width: 250px; padding: 12px 16px; background: var(--alerta); border: 1px solid #f2c14e; border-radius: var(--r-m); }
-#torneio[hidden], #emotes[hidden] { display: none; }
-#torneio header { display: flex; justify-content: space-between; gap: 10px; font-size: 17px; color: #f2c14e; }
-#torneio b { font-weight: 400; font-variant-numeric: tabular-nums; }
-#torneio.acabando .torneio-tempo { color: #ff8f6b; }
+:is(#torneio, #pega) { position: absolute; right: 3vw; top: 13vh; z-index: 6; width: 250px; padding: 12px 16px; background: var(--alerta); border: 1px solid #f2c14e; border-radius: var(--r-m); }
+#torneio[hidden], #pega[hidden], #emotes[hidden] { display: none; }
+:is(#torneio, #pega) header { display: flex; justify-content: space-between; gap: 10px; font-size: 17px; color: #f2c14e; }
+:is(#torneio, #pega) b { font-weight: 400; font-variant-numeric: tabular-nums; }
+:is(#torneio, #pega).acabando .torneio-tempo { color: #ff8f6b; }
 .torneio-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 16px; }
 .torneio-lista li { display: flex; justify-content: space-between; gap: 10px; }
 .torneio-lista span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .torneio-lista b { flex: none; }
+.torneio-lista .pegador { color: #ff8f6b; }
 .torneio-eu { margin: 8px 0 0; font-size: 14px; color: #e8cfa8; }
 #emotes { position: absolute; left: 50%; bottom: calc(var(--hotbar-base) + var(--hotbar-slot) + 34px); transform: translateX(-50%); z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: max-content; max-width: 88vw; }
 #emotes button { font: inherit; font-size: 16px; color: var(--creme); padding: 8px 14px; background: var(--alerta); border: 1px solid var(--borda-forte); border-radius: var(--r-m); cursor: pointer; }
@@ -1506,12 +1507,14 @@ body.toque {
 .show-partes i { font-style: normal; font-variant-numeric: tabular-nums; color: #f2c14e; }
 .show-partes .feita { opacity: 0.5; }
 .show-partes .agora { background: rgba(242, 193, 78, 0.24); }
-.toque #torneio { top: 64px; right: calc(var(--lado-d) + 4px); width: 190px; padding: 8px 12px; }
-.toque #torneio header { font-size: 14px; }
+.toque :is(#torneio, #pega) { top: 64px; right: calc(var(--lado-d) + 4px); width: 190px; padding: 8px 12px; }
+.toque #pega { top: 122px; }
+.toque #pega li:nth-child(n + 4) { display: none; }
+.toque :is(#torneio, #pega) header { font-size: 14px; }
 .toque .torneio-lista { font-size: 13px; gap: 2px; margin-top: 4px; }
 .toque .torneio-eu { font-size: 12px; margin-top: 4px; }
 /* drop na tela: o placar encolhe para os dois caberem */
-.toque :has(> #drop:not([hidden])) > #torneio :is(.torneio-lista, .torneio-eu) { display: none; }
+.toque :has(> #drop:not([hidden])) > :is(#torneio, #pega) :is(.torneio-lista, .torneio-eu) { display: none; }
 @media (max-width: 760px), (max-height: 420px) { .show-partes li { grid-template-columns: 1fr auto; } .show-partes span { grid-column: 1 / -1; grid-row: 2; } }
 
 /* Gemas, pacotes, quiz e anúncio do painel */
