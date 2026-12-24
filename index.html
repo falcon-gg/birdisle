@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=40011002">
+  <link rel="stylesheet" href="styles.css?v=45ff9f49">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -223,7 +223,7 @@
 
   <!-- Jogo -->
   <section id="tela-jogo" class="tela" aria-label="Jogo">
-    <div id="selo-voz" hidden data-ligado="nao"><span class="tecla-voz">T</span> <span class="icone-voz" aria-hidden="true"></span><span class="texto-voz">Microfone desligado</span></div>
+    <div id="selo-voz" role="button" aria-label="Ligar o microfone" hidden data-ligado="nao"><span class="tecla-voz">T</span><img class="icone-voz" src="assets/ui/microfone-mudo.svg" alt=""><span class="texto-voz">Microfone desligado</span></div>
     <div id="bussola" aria-hidden="true"></div>
     <div id="missao-hud" aria-label="Tarefas" hidden></div>
     <div id="voo-hud" hidden aria-label="Voo das argolas"><span class="voo-conta"></span><b class="voo-tempo"></b><span class="voo-meta"></span></div>
@@ -300,6 +300,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=90282e48"></script>
+  <script type="module" src="game.js?v=bdad7149"></script>
 </body>
 </html>

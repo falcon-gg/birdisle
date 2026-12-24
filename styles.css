@@ -723,11 +723,8 @@ body[data-estado="abertura"] > :not(#filme):not(#mundo):not(#cortina) { visibili
   min-width: 22px; padding: 1px 6px; border-radius: 6px; text-align: center;
   background: rgba(255, 255, 255, 0.14); font-size: 13px;
 }
-#selo-voz .icone-voz {
-  width: 10px; height: 10px; border-radius: 50%; background: #8a8178;
-}
+#selo-voz .icone-voz { width: 20px; height: 20px; image-rendering: pixelated; }
 #selo-voz[data-ligado="sim"] { color: #f6ead2; }
-#selo-voz[data-ligado="sim"] .icone-voz { background: #7bd88f; }
 
 /* ================================================================ Progressão 1.2.0 (ui)
    Telas novas: loja, construção, baú, escolher peixe, HUD de construção, prompt de ação,
@@ -1260,7 +1257,14 @@ body.toque {
 .toque .tela.ativa > :is(#prompt-npc, #prompt-acao) { pointer-events: auto; }
 .toque #prompt-npc:not([hidden]) ~ #prompt-acao { bottom: calc(var(--pe) + 112px); }
 .toque #indicador-mao { bottom: calc(var(--pe) + 62px) !important; font: 14px var(--fonte) !important; }
-.toque #selo-voz { top: auto; bottom: calc(var(--pe) + 158px); left: var(--lado-e); }
+.toque #selo-voz {
+  top: auto; bottom: calc(var(--pe) + 154px); left: var(--lado-e); width: 48px; height: 48px; padding: 0; justify-content: center;
+  border-radius: 12px; border: 2px solid var(--borda); background: rgba(40, 30, 22, 0.62); cursor: pointer;
+}
+.toque #selo-voz .texto-voz { display: none; }
+.toque #selo-voz .icone-voz { width: 28px; height: 28px; }
+.toque #selo-voz[data-ligado="sim"] { border-color: #7bd88f; background: rgba(52, 92, 50, 0.72); }
+.toque #selo-voz:active { transform: scale(0.94); }
 .toque .tela.ativa > #selo-voz { pointer-events: auto; }
 .toque #painel-barco { right: var(--lado-d); bottom: auto; top: calc(var(--topo) + 48px); }
 .toque .tela.ativa > #painel-barco { pointer-events: none; }
