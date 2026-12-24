@@ -1525,3 +1525,56 @@ a.loja-acao { display: inline-flex; align-items: center; justify-content: center
 .loja-gift [hidden] { display: none; }
 .toque .loja-gift { min-height: 40px; margin-top: 0; }
 .toque .loja-gift .campo { height: 40px; }
+
+/* ------------------------------------------------ voo das argolas */
+/* no lugar da lista de tarefas: o meio da tela é das argolas */
+#tela-jogo:has(> #voo-hud:not([hidden])) > #missao-hud { display: none; }
+#voo-hud { position: absolute; left: 24px; top: 66px; display: grid; justify-items: center; gap: 1px; padding: 8px 20px 9px; background: rgba(40, 30, 22, 0.62); border-radius: 14px; text-align: center; }
+#tela-jogo.ativa > #voo-hud { pointer-events: none; }
+#voo-hud[hidden] { display: none; }
+.voo-conta, .voo-meta { font-size: 15px; line-height: 1.2; color: rgba(246, 234, 210, 0.92); }
+.voo-tempo { font-size: 34px; line-height: 1.05; font-weight: var(--peso-titulo); font-variant-numeric: tabular-nums; min-width: 5ch; }
+#voo-hud[data-medalha="3"] .voo-tempo { color: #ffd23c; }
+#voo-hud[data-medalha="2"] .voo-tempo { color: #e3eaee; }
+#voo-hud[data-medalha="1"] .voo-tempo { color: #e8a56c; }
+.toque #voo-hud { left: var(--lado-e); top: var(--topo); padding: 4px 14px 5px; }
+.toque .voo-tempo { font-size: 24px; }
+.toque .voo-conta, .toque .voo-meta { font-size: 13px; }
+.diario-corpo.voos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; align-content: start; overflow-y: auto; }
+.diario-corpo.voos .ui-nota { grid-column: 1 / -1; text-align: left; }
+.voo-ilha { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: rgba(30, 20, 12, 0.35); border-radius: 12px; }
+.voo-ilha strong { display: block; font-size: 17px; font-weight: var(--peso-botao); }
+.voo-ilha div span { font-size: 14px; color: var(--creme-suave); }
+.voo-medalha { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 6px solid rgba(246, 234, 210, 0.2); }
+.voo-medalha[data-medalha="1"] { border-color: #c9834a; }
+.voo-medalha[data-medalha="2"] { border-color: #d5dde2; }
+.voo-medalha[data-medalha="3"] { border-color: #ffd23c; }
+
+/* ------------------------------------------------ modo foto: só a paisagem */
+body.fotografando #tela-jogo > *:not(#modo-foto):not(#controles-mobile) { opacity: 0 !important; pointer-events: none !important; }
+#modo-foto { position: absolute; inset: 0; pointer-events: none; }
+#tela-jogo.ativa > #modo-foto { pointer-events: none; }
+#modo-foto[hidden] { display: none; }
+.foto-dica { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: max-content; max-width: 80vw; margin: 0; padding: 8px 16px; font-size: 16px; text-align: center; background: rgba(40, 30, 22, 0.62); border-radius: 12px; animation: foto-some 0.5s ease 6s both; }
+@keyframes foto-some { to { opacity: 0; } }
+.foto-botoes { display: none; }
+.toque .foto-botoes { display: flex; align-items: center; gap: 14px; position: absolute; top: var(--topo); right: var(--lado-d); }
+.toque .foto-botoes button { pointer-events: auto; }
+.foto-tirar { width: 62px; height: 62px; padding: 5px; border-radius: 50%; background: transparent; border: 4px solid var(--creme); cursor: pointer; order: 2; }
+.foto-tirar i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--creme); }
+.foto-tirar:active i { transform: scale(0.88); }
+.foto-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.foto-flash.agora { animation: foto-flash 0.35s ease-out; }
+@keyframes foto-flash { from { opacity: 0.75; } to { opacity: 0; } }
+
+/* ------------------------------------------------ mapa do tesouro */
+.tesouro-mapa { display: block; width: min(100%, 46vh, 380px); aspect-ratio: 1; margin: 0 auto; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.28)); }
+.tesouro-onde { margin: 10px 0 2px; text-align: center; font-size: 22px; font-weight: var(--peso-titulo); }
+.tesouro .ui-nota, .diario-corpo.tesouros .ui-nota { text-align: center; }
+.diario-corpo.tesouros { display: block; overflow-y: auto; }
+.diario-corpo.tesouros .carta-papel { max-width: 560px; margin: 10px auto 16px; }
+@media (max-height: 520px) {
+  .tesouro-mapa { width: min(100%, 36vh); }
+  .tesouro .ui-nota { margin: 4px 0; }
+  .tesouro-onde { margin: 4px 0 0; font-size: 19px; }
+}
