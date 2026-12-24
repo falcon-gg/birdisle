@@ -544,6 +544,20 @@ body[data-estado="perfil"] #escurecer, body[data-estado="admin"] #escurecer, bod
 .tabela th { text-align: left; font-weight: 400; color: #e8cfa8; padding: 6px 8px; }
 .tabela td { padding: 6px 8px; border-top: 1px solid rgba(255, 236, 205, 0.1); user-select: text; vertical-align: top; }
 .tabela .online { color: #a6e3a1; }
+.id-jogador { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+/* celular: cada jogador vira um bloco, com os botões embaixo, para nada sair da tela */
+.toque .tabela-jogadores, .toque .tabela-jogadores tbody { display: block; }
+.toque .tabela-jogadores tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 8px 0; border-top: 1px solid rgba(255, 236, 205, 0.1); }
+.toque .tabela-jogadores tr:first-child { display: none; }
+.toque .tabela-jogadores td { padding: 0; border: 0; }
+.toque .tabela-jogadores td:last-child { flex-basis: 100%; }
+.lista-jogadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.lista-jogadores button { display: grid; gap: 2px; min-height: 48px; padding: 6px 12px; font: inherit; font-size: 16px; text-align: left; color: var(--creme); background: var(--madeira); border: 1px solid var(--borda); border-radius: 12px; cursor: pointer; touch-action: manipulation; }
+.lista-jogadores b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.lista-jogadores span { font-size: 14px; color: #e8cfa8; }
+.lista-jogadores button[aria-pressed="true"] { border-color: #f2c14e; box-shadow: 0 0 0 1px #f2c14e inset; }
+.foto-skin { width: 110px; height: 110px; margin: 0 auto; object-fit: contain; }
+.campo-copia { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; }
 
 /* ------------------------------------------------ anúncio, drop e emergência */
 #anuncio {
@@ -1584,6 +1598,16 @@ a.loja-acao { display: inline-flex; align-items: center; justify-content: center
 .loja-gift [hidden] { display: none; }
 .toque .loja-gift { min-height: 40px; margin-top: 0; }
 .toque .loja-gift .campo { height: 40px; }
+
+/* ------------------------------------------------ fôlego do voo: bolinha ao lado do pássaro */
+#folego { position: absolute; left: 0; top: 0; width: 30px; height: 30px; overflow: hidden; background: rgba(40, 30, 22, 0.62); border: 3px solid #f6ead2; border-radius: 50%; box-shadow: 0 2px 0 rgba(43, 26, 14, 0.45); pointer-events: none; }
+#folego[hidden] { display: none; }
+#folego i { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; }
+#folego[data-estado="pouco"] { animation: folego-pouco 0.5s steps(2, jump-none) infinite; }
+#folego[data-estado="cansado"] { border-color: #e5432f; }
+@keyframes folego-pouco { to { border-color: #e5432f; } }
+@media (prefers-reduced-motion: reduce) { #folego { animation: none !important; } }
+.toque #folego { width: 24px; height: 24px; }
 
 /* ------------------------------------------------ voo das argolas */
 /* no lugar da lista de tarefas: o meio da tela é das argolas */
