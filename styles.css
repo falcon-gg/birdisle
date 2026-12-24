@@ -1153,6 +1153,8 @@ body[data-estado="abertura"] > :not(#filme):not(#mundo):not(#cortina) { visibili
 .mapa-cor { flex: none; width: 14px; height: 14px; border-radius: 3px; }
 .mapa-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .mapa-texto strong { font-size: 18px; font-weight: var(--peso-botao); }
+.mapa-amigos { display: flex; flex-direction: column; align-items: flex-end; }
+.mapa-penas.todas { color: #ffd23c; }
 .mapa-ilha.nova strong { color: #ffd98a; }
 .mapa-texto span, .mapa-amigos { font-size: 15px; color: rgba(246, 234, 210, 0.86); }
 .missao { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--cartao); border-left: 4px solid transparent; border-radius: var(--r-m); }
