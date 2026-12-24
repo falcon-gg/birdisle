@@ -1,0 +1,26 @@
+/* Painel do Adm Abuse no navegador: a mesma interface do painel do jogo, em uma página que rola. */
+html, body { height: auto; min-height: 100%; overflow: auto; }
+body { user-select: auto; }
+h1 { margin: 0; font-size: 30px; line-height: 1.1; text-shadow: var(--sombra-texto); }
+#entrada { display: grid; place-items: center; min-height: 100dvh; padding: 16px; }
+#tela-admin { display: block; padding: 16px max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left)); }
+#entrada[hidden], #tela-admin[hidden] { display: none; }
+.login-painel { width: min(440px, 100%); }
+#tela-admin .config-painel { width: min(1040px, 100%); max-height: none; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
+.painel-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
+.painel-topo h1 { flex: 1 1 auto; }
+#ligacao { margin: 0; font-size: 16px; color: #ffc2b3; }
+#ligacao.ligado { color: #a6e3a1; }
+.config-abas button { min-width: 0; }
+.config-corpo { overflow: visible; margin-right: 0; padding-right: 0; }
+/* a resposta de cada botão fica sempre à vista, no pé da tela */
+.admin-status { position: sticky; bottom: 0; z-index: 2; margin: 12px 0 0; padding: 10px 14px; background: #3a281c; border-radius: var(--r-m); }
+.admin-status:empty { visibility: hidden; }
+.config-corpo:has(> .tabela) { overflow-x: auto; }
+@media (max-width: 640px) {
+  h1 { font-size: 25px; }
+  .config-abas { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; }
+  .config-abas button { flex: none; height: 44px; padding: 0 16px; font-size: 17px; }
+  .amigos-lista .linha-acao { width: 100%; }
+  .linha-acao .campo { font-size: 17px; }
+}

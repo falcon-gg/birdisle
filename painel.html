@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Painel do Adm Abuse no navegador (src/painel.js). A página é pública, mas sem a conta do Owner o servidor recusa tudo.
+     data-sessao: o login daqui é separado do login do jogo. -->
+<html lang="pt-BR" data-sessao="birdisle-painel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#22303d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co">
+  <title>Painel do Adm Abuse</title>
+  <link rel="stylesheet" href="painel-base.css?v=94141f58">
+  <link rel="stylesheet" href="painel.css?v=d112f00e">
+</head>
+<body>
+  <main id="entrada" hidden>
+    <form class="login-painel" id="entrar">
+      <h1>Painel do Adm Abuse</h1>
+      <p class="login-dica">Entre com a sua conta do Bird Isle. Só a conta do Owner abre o painel.</p>
+      <input class="campo" id="entrar-email" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail" required>
+      <input class="campo" id="entrar-senha" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
+      <button class="botao-pequeno" type="submit">Entrar</button>
+      <p class="login-status" aria-live="polite"></p>
+    </form>
+  </main>
+  <main id="tela-admin" hidden>
+    <div class="config-painel painel-admin">
+      <header class="painel-topo">
+        <h1>Painel do Adm Abuse</h1>
+        <p id="ligacao" aria-live="polite"></p>
+        <button class="botao-pequeno secundario" data-admin="voltar" type="button">Sair</button>
+      </header>
+      <div class="config-abas" role="tablist">
+        <button type="button" role="tab" data-aba-admin="show" class="ativa">Adm Abuse</button>
+        <button type="button" role="tab" data-aba-admin="aovivo">Ao vivo</button>
+        <button type="button" role="tab" data-aba-admin="drops">Drops</button>
+        <button type="button" role="tab" data-aba-admin="competicoes">Competições</button>
+        <button type="button" role="tab" data-aba-admin="economia">Economia</button>
+        <button type="button" role="tab" data-aba-admin="eventos">Eventos</button>
+        <button type="button" role="tab" data-aba-admin="jogadores">Jogadores</button>
+        <button type="button" role="tab" data-aba-admin="historico">Histórico</button>
+        <button type="button" role="tab" data-aba-admin="gigante" hidden>Giant Owner</button>
+      </div>
+      <form class="linha-acao admin-anuncio" id="admin-anuncio">
+        <input class="campo" id="an-texto" maxlength="200" placeholder="Anúncio: digite e aperte Enter" autocomplete="off" enterkeyhint="send" aria-label="Anúncio para todos">
+        <select class="campo" id="an-modo" aria-label="Quando"><option value="agora">Agora</option><option value="programado">Programado</option></select>
+        <input class="campo" type="datetime-local" id="an-hora" aria-label="Dia e hora" hidden>
+        <button class="botao-pequeno" type="submit">Enviar</button>
+      </form>
+      <div class="config-corpo" id="admin-corpo"></div>
+      <p class="admin-status" aria-live="polite"></p>
+    </div>
+  </main>
+  <script type="module" src="painel.js?v=069e7471"></script>
+</body>
+</html>
