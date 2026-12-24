@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=555c823b">
+  <link rel="stylesheet" href="styles.css?v=0db29280">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -242,7 +242,9 @@
       <ol class="torneio-lista"></ol>
       <p class="torneio-eu"></p>
     </section>
-    <div id="emotes" hidden role="group" aria-label="Emotes"></div>
+    <div id="emotes" class="roda" hidden role="group" aria-label="Emotes"></div>
+    <div id="gestos" class="roda" hidden role="group" aria-label="Gestos"></div>
+    <button id="botao-gestos" type="button" aria-label="Gestos" hidden><img src="assets/ui/gestos.svg" alt=""></button>
     <section id="quiz" hidden aria-label="Quiz">
       <header><span class="quiz-premio"></span><b class="quiz-tempo"></b></header>
       <p class="quiz-pergunta"></p>
@@ -308,6 +310,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=2b9a3c15"></script>
+  <script type="module" src="game.js?v=f5c4245e"></script>
 </body>
 </html>

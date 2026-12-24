@@ -1291,6 +1291,21 @@ body.toque {
 .toque #selo-voz[data-ligado="sim"] { border-color: #7bd88f; background: rgba(52, 92, 50, 0.72); }
 .toque #selo-voz:active { transform: scale(0.94); }
 .toque .tela.ativa > #selo-voz { pointer-events: auto; }
+/* gestos: no computador é pela tecla; no celular, botão ao lado do microfone */
+#botao-gestos { display: none; }
+.toque #botao-gestos:not([hidden]) {
+  position: absolute; z-index: 6; bottom: calc(var(--pe) + 154px); left: calc(var(--lado-e) + 56px); width: 48px; height: 48px; padding: 0;
+  display: grid; place-items: center; border-radius: 12px; border: 2px solid var(--borda); background: rgba(40, 30, 22, 0.62); cursor: pointer; pointer-events: auto;
+}
+.toque #botao-gestos img { width: 28px; height: 28px; image-rendering: pixelated; }
+.toque #botao-gestos:active { transform: scale(0.94); }
+.toque .tela.ativa > .roda { pointer-events: auto; }
+.toque .roda kbd { display: none; }
+/* no celular os gestos ficam em duas fileiras no meio, longe do controle de andar */
+.toque #gestos { display: grid; grid-template-columns: repeat(3, auto); bottom: calc(var(--pe) + 76px); }
+.toque #gestos[hidden] { display: none; }
+.toque #gestos button { min-height: 44px; }
+#tela-jogo:has(#gestos:not([hidden])) :is(#prompt-npc, #prompt-acao) { display: none; }
 .toque #painel-barco { right: var(--lado-d); bottom: auto; top: calc(var(--topo) + 48px); }
 .toque .tela.ativa > #painel-barco { pointer-events: none; }
 .toque #painel-barco .embarcar, .toque #painel-barco .vela-barra, .toque .sair-timao { pointer-events: auto; cursor: pointer; }
@@ -1492,7 +1507,7 @@ body.toque {
 
 /* Adm Abuse: torneio, roda de emotes e lista do show */
 :is(#torneio, #pega) { position: absolute; right: 3vw; top: 13vh; z-index: 6; width: 250px; padding: 12px 16px; background: var(--alerta); border: 1px solid #f2c14e; border-radius: var(--r-m); }
-#torneio[hidden], #pega[hidden], #emotes[hidden] { display: none; }
+#torneio[hidden], #pega[hidden], .roda[hidden] { display: none; }
 :is(#torneio, #pega) header { display: flex; justify-content: space-between; gap: 10px; font-size: 17px; color: #f2c14e; }
 :is(#torneio, #pega) b { font-weight: 400; font-variant-numeric: tabular-nums; }
 :is(#torneio, #pega).acabando .torneio-tempo { color: #ff8f6b; }
@@ -1502,9 +1517,9 @@ body.toque {
 .torneio-lista b { flex: none; }
 .torneio-lista .pegador { color: #ff8f6b; }
 .torneio-eu { margin: 8px 0 0; font-size: 14px; color: #e8cfa8; }
-#emotes { position: absolute; left: 50%; bottom: calc(var(--hotbar-base) + var(--hotbar-slot) + 34px); transform: translateX(-50%); z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: max-content; max-width: 88vw; }
-#emotes button { font: inherit; font-size: 16px; color: var(--creme); padding: 8px 14px; background: var(--alerta); border: 1px solid var(--borda-forte); border-radius: var(--r-m); cursor: pointer; }
-#emotes kbd { font: inherit; color: #f2c14e; margin-right: 8px; }
+.roda { position: absolute; left: 50%; bottom: calc(var(--hotbar-base) + var(--hotbar-slot) + 34px); transform: translateX(-50%); z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: max-content; max-width: 88vw; }
+.roda button { font: inherit; font-size: 16px; color: var(--creme); padding: 8px 14px; background: var(--alerta); border: 1px solid var(--borda-forte); border-radius: var(--r-m); cursor: pointer; }
+.roda kbd { font: inherit; color: #f2c14e; margin-right: 8px; }
 .show-partes { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 6px; }
 .show-partes li { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 14px; background: var(--cartao); border-radius: var(--r-m); font-size: 16px; }
 .show-partes b { font-weight: 400; color: var(--creme); }
@@ -1705,6 +1720,7 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 /* celular baixo (Safari com a barra aparecendo): o microfone vai para baixo do relógio, senão cobre as tarefas */
 @media (max-height: 365px) {
   .toque #selo-voz { left: auto; right: var(--lado-d); top: calc(var(--topo) + 46px); bottom: auto; }
+  .toque #botao-gestos:not([hidden]) { left: auto; right: calc(var(--lado-d) + 56px); top: calc(var(--topo) + 46px); bottom: auto; }
   .toque #tela-loja .painel { width: 52vw; }
   .toque #tela-loja .grade { grid-template-columns: repeat(3, 1fr); }
   .toque #tela-loja .card { height: 96px; }
