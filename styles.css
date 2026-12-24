@@ -1689,3 +1689,7 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 .ui-ponto.moeda { --cor: #ffc94a; }
 .ui-ponto.pedra { --cor: #9aa4a8; }
 .ui-ponto.madeira { --cor: #a5683a; }
+
+/* número da versão, no canto do menu: os amigos conferem se estão iguais */
+#versao { position: absolute; right: 22px; bottom: 16px; margin: 0; font-size: 15px; color: var(--creme-suave); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.toque #versao { right: calc(var(--lado-d) + 4px); bottom: 10px; font-size: 13px; }
