@@ -369,6 +369,8 @@ body.pronto #carregando { opacity: 0; pointer-events: none; }
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
 }
 #aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+#convite-show { position: absolute; z-index: 6; left: 50%; top: calc(14vh + 56px); transform: translateX(-50%); }
+#convite-show[hidden] { display: none; }
 
 /* relógio do dia e noite, no canto direito */
 #relogio {
@@ -1414,6 +1416,12 @@ body.toque {
 .toque .eb-acoes .botao-texto { font-size: 15px; }
 .toque .eb-acoes .botao-principal { min-width: 6em; height: 40px; }
 
+#ficha-voo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 0 0 14px; padding: 10px 14px; background: rgba(30, 20, 12, 0.35); border-radius: 12px; }
+#ficha-voo p { grid-column: 1 / -1; margin: 0; font-size: 16px; color: var(--creme); }
+#ficha-voo div { display: grid; grid-template-columns: 6em 1fr; align-items: center; gap: 8px; font-size: 14px; color: var(--creme-suave); }
+#ficha-voo i { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #ffc93c var(--v), rgba(255, 255, 255, 0.14) var(--v)); }
+@media (max-height: 520px) { #ficha-voo { gap: 3px 12px; margin-bottom: 8px; padding: 6px 10px; } #ficha-voo p { font-size: 14px; } }
+
 /* ---- loja de itens */
 .toque #tela-loja .botao-voltar { left: var(--lado-e); top: var(--topo); }
 #tela-loja .painel h2 { margin-bottom: 12px; }
@@ -1422,6 +1430,9 @@ body.toque {
 .loja-save { max-width: 60%; height: 40px; padding: 0 14px; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--creme-suave); background: var(--madeira); border: 1px solid var(--borda); border-radius: 10px; cursor: pointer; }
 .loja-save:hover, .loja-save:focus-visible { color: var(--creme); border-color: var(--borda-forte); outline: none; }
 .item-loja img { inset: 4% 14% auto; width: 72%; height: 66%; }
+.item-pacote { grid-column: span 2; }
+.item-pacote img { object-fit: contain; }
+.item-selo { position: absolute; z-index: 1; left: 8px; top: 8px; padding: 2px 10px; font-size: 14px; font-weight: var(--peso-botao); color: #2a1a0e; background: var(--cor); border-radius: 999px; }
 .item-pe { position: absolute; inset: auto 0 0; display: grid; gap: 1px; padding: 5px 8px 6px; text-align: center; background: rgba(40, 26, 14, 0.5); border-top: 3px solid var(--cor); }
 .item-pe b { font-size: 15px; font-weight: var(--peso-botao); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item-pe small { font-size: 14px; color: #ffe2a8; font-variant-numeric: tabular-nums; }
@@ -1578,3 +1589,45 @@ body.fotografando #tela-jogo > *:not(#modo-foto):not(#controles-mobile) { opacit
   .tesouro .ui-nota { margin: 4px 0; }
   .tesouro-onde { margin: 4px 0 0; font-size: 19px; }
 }
+
+/* Música do YouTube no Adm Abuse: o player oficial precisa de 200 x 200 px à mostra, sem nada por cima */
+#janela-youtube { position: fixed; right: max(16px, env(safe-area-inset-right)); top: 84px; z-index: 2147483000; width: 200px; border-radius: 10px; overflow: hidden; background: #2b1b10; color: var(--creme); font: 15px "Pixelify Sans", sans-serif; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+#janela-youtube > div:first-child { display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 10px; }
+#janela-youtube span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#janela-youtube button { width: 26px; height: 26px; border: 0; border-radius: 7px; background: #4a3424; color: inherit; font: inherit; line-height: 1; cursor: pointer; touch-action: manipulation; }
+#janela-youtube button:active { transform: scale(0.94); }
+#janela-youtube .yt-corpo { width: 200px; height: 200px; display: grid; place-items: center; }
+#janela-youtube iframe, #yt-previa iframe { display: block; width: 200px; height: 200px; border: 0; }
+.toque #janela-youtube { top: var(--topo); right: auto; left: var(--lado-e, 12px); }
+body.toque:has(#janela-youtube) #missao-hud { visibility: hidden; }
+dialog.bolsa > button.segurar { float: none; width: 100%; height: auto; aspect-ratio: auto; padding: 8px 12px; margin: 0 0 8px; font-size: 17px; background: var(--dourado-fundo, #b98a55); color: #fff6e2; }
+dialog.bolsa > button.segurar:disabled { background: rgba(255, 222, 160, 0.09); color: var(--creme-suave); cursor: default; }
+.toque dialog.bolsa > button.segurar { min-height: 44px; }
+
+.minha-musica ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.minha-musica li { display: flex; align-items: center; gap: 6px; border-radius: 9px; background: rgba(255, 236, 205, 0.08); }
+.minha-musica li.tocando { background: rgba(255, 219, 111, 0.24); }
+.minha-musica li button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 40px; }
+.minha-musica .faixa { flex: 1; min-width: 0; padding: 0 12px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.minha-musica .tirar { width: 40px; font-size: 20px; }
+
+.diario-corpo.conquistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; align-content: start; overflow-y: auto; }
+.diario-corpo.conquistas .ui-nota { grid-column: 1 / -1; text-align: left; }
+.conquista { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: rgba(30, 20, 12, 0.35); border-radius: 12px; }
+.conquista > div { flex: 1; min-width: 0; }
+.conquista strong { display: block; font-size: 17px; font-weight: var(--peso-botao); }
+.conquista div span { display: block; font-size: 14px; color: var(--creme-suave); }
+.conquista-barra { height: 6px; margin-top: 6px; background: rgba(246, 234, 210, 0.16); }
+.conquista-barra i { display: block; height: 100%; background: #ffd23c; }
+.conquista-conta { font-size: 14px; color: var(--creme-suave); white-space: nowrap; }
+.diario-abas { flex-wrap: wrap; }
+
+/* ícones em pixel (tools/gerar-icones-pixel.mjs) */
+#relogio .icone { height: 1.1em; }
+#relogio .icone, .icone-diario { background: center / contain no-repeat; image-rendering: pixelated; }
+#relogio .icone { background-image: url(assets/ui/sol.svg); }
+#relogio[data-periodo="noite"] .icone { background-image: url(assets/ui/lua.svg); }
+#relogio[data-periodo="chuva"] .icone { background-image: url(assets/ui/chuva.svg); }
+#relogio[data-periodo="nevoa"] .icone { background-image: url(assets/ui/nevoa.svg); }
+.icone-diario { display: block; width: 30px; height: 30px; background-image: url(assets/ui/mapa.svg); }
+.visual-cor.fechada { background-image: url(assets/ui/cadeado.svg) !important; background-repeat: no-repeat !important; background-position: center !important; background-size: 60% !important; }

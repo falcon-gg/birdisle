@@ -11,9 +11,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=df36c2c6">
+  <link rel="stylesheet" href="styles.css?v=40011002">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -216,6 +216,7 @@
         <button type="button" role="tab" data-aba="passaro" class="ativa" aria-selected="true">Pássaro</button>
         <button type="button" role="tab" data-aba="variacao" aria-selected="false">Variação</button>
       </div>
+      <div id="ficha-voo" aria-label="Como este pássaro voa"></div>
       <div id="grade" class="grade" role="listbox" aria-label="Escolha"></div>
     </div>
   </section>
@@ -226,7 +227,7 @@
     <div id="bussola" aria-hidden="true"></div>
     <div id="missao-hud" aria-label="Tarefas" hidden></div>
     <div id="voo-hud" hidden aria-label="Voo das argolas"><span class="voo-conta"></span><b class="voo-tempo"></b><span class="voo-meta"></span></div>
-    <div id="relogio" aria-label="Hora do dia"><span class="icone" aria-hidden="true">☀️</span><span class="hora">09:30</span></div>
+    <div id="relogio" aria-label="Hora do dia"><span class="icone" aria-hidden="true"></span><span class="hora">09:30</span></div>
     <p id="aviso" aria-live="polite"></p>
     <section id="torneio" hidden aria-label="Torneio de pesca">
       <header><span class="torneio-nome"></span><b class="torneio-tempo"></b></header>
@@ -247,6 +248,7 @@
     </div>
     <p id="fps" hidden>0 FPS</p>
     <p id="prompt-npc" hidden><kbd class="tecla-interagir">E</kbd> conversar com <span class="quem"></span></p>
+    <button id="convite-show" class="botao-principal" type="button" hidden>Ir para o show</button>
     <div id="dialogo-npc" hidden role="dialog" aria-live="polite">
       <div class="balao">
         <span class="canto c1"></span><span class="canto c2"></span><span class="canto c3"></span><span class="canto c4"></span>
@@ -281,7 +283,7 @@
     </div>
     <!-- mochila: à direita da hotbar, sem encostar; a tecla vem das Configurações > Controles -->
     <button id="botao-mochila" type="button" aria-label="Mochila"><span class="tecla-slot" aria-hidden="true">B</span><span class="icone-mochila" aria-hidden="true"></span></button>
-    <button id="botao-diario" type="button" aria-label="Diário: mapa, tarefas e cartas"><span class="tecla-slot" aria-hidden="true">N</span><span class="icone-diario" aria-hidden="true">🗺️</span></button>
+    <button id="botao-diario" type="button" aria-label="Diário: mapa, tarefas e cartas"><span class="tecla-slot" aria-hidden="true">N</span><span class="icone-diario" aria-hidden="true"></span></button>
     <!-- janelas da Progressão (ui-loja.js, ui-construcao.js, ui-bau.js, ui-avisos.js): o conteúdo é montado pelo módulo -->
     <div id="loja" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Mercado de Peixes"></div>
     <div id="menu-construcao" class="ui-modal" hidden role="dialog" aria-modal="true" aria-label="Construir"></div>
@@ -298,6 +300,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=8aa19f30"></script>
+  <script type="module" src="game.js?v=fceb361d"></script>
 </body>
 </html>

@@ -59,3 +59,5 @@ Todas CC0 (domínio público), conferido na página de cada uma.
 | `musica/abuse-sewer.ogg` | Competição do mais pesado | "Sewer Nightclub", de section31 | https://opengameart.org/content/sewer-nightclub |
 | `musica/abuse-midnight.mp3` | Tempo de conversa | "Midnight Cruiser", de Zane Little Music | https://opengameart.org/content/midnight-cruiser |
 | `musica/abuse-funky-house.mp3` | Drop final | "Funky House", de Of Far Different Nature | https://opengameart.org/content/funky-house |
+| `musica/show-penas-de-neon.mp3` | Show do palco | "Penas de Neon", composição original do Bird Isle | feita para o jogo |
+| `musica/show-asas-de-prata.mp3` | Show do palco | "Asas de Prata", composição original do Bird Isle | feita para o jogo |
