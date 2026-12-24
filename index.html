@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=45ff9f49">
+  <link rel="stylesheet" href="styles.css?v=bc850107">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -57,7 +57,7 @@
     <nav class="menu">
       <button type="button" data-acao="jogar"><span class="marcador" aria-hidden="true"></span>Jogar</button>
       <button type="button" data-acao="multiplayer"><span class="marcador" aria-hidden="true"></span>Multiplayer</button>
-      <button type="button" data-acao="customizar"><span class="marcador" aria-hidden="true"></span>Customizar</button>
+      <button type="button" data-acao="customizar"><span class="marcador" aria-hidden="true"></span>Personalizar</button>
       <button type="button" data-acao="loja"><span class="marcador" aria-hidden="true"></span>Loja</button>
       <span class="menu-divisor" aria-hidden="true"></span>
       <button type="button" data-acao="perfil" hidden><span class="marcador" aria-hidden="true"></span>Perfil</button>
@@ -74,7 +74,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="painel">
-      <h2>LOJA</h2>
+      <h2>Loja</h2>
       <div class="loja-topo">
         <button class="loja-moedas" type="button" aria-label="Suas gemas. Ver pacotes"></button>
         <button class="loja-save" type="button" title="Trocar de save"></button>
@@ -99,7 +99,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="config-painel" role="dialog" aria-label="Perfil">
-      <h2>PERFIL</h2>
+      <h2>Perfil</h2>
       <div class="config-abas" role="tablist">
         <button type="button" role="tab" data-aba-perfil="conta" class="ativa">Conta</button>
         <button type="button" role="tab" data-aba-perfil="skins">Skins</button>
@@ -118,7 +118,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="config-painel painel-admin" role="dialog" aria-label="Admin Abuse">
-      <h2>ADMIN ABUSE</h2>
+      <h2>Painel admin</h2>
       <div class="config-abas" role="tablist">
         <button type="button" role="tab" data-aba-admin="show" class="ativa">Adm Abuse</button>
         <button type="button" role="tab" data-aba-admin="aovivo">Ao vivo</button>
@@ -147,7 +147,7 @@
     <button class="botao-voltar" type="button" aria-label="Voltar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <h1 class="titulo titulo-medio">ESCOLHA O SAVE</h1>
+    <h1 class="titulo titulo-medio">Escolha o save</h1>
     <div class="saves"></div>
     <p class="saves-dica" aria-live="polite"></p>
   </section>
@@ -157,12 +157,12 @@
     <button id="voltar-multi" class="botao-voltar" type="button" aria-label="Voltar ao menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <h1 class="titulo titulo-medio">MULTIPLAYER</h1>
+    <h1 class="titulo titulo-medio">Multiplayer</h1>
     <nav class="menu">
       <button type="button" data-multi="criar"><span class="marcador" aria-hidden="true"></span>Criar sala</button>
     </nav>
     <form id="form-entrar" class="entrar-sala" autocomplete="off">
-      <label for="codigo-sala">CÓDIGO DA SALA DO AMIGO</label>
+      <label for="codigo-sala">Código da sala do amigo</label>
       <div class="linha-codigo">
         <input id="codigo-sala" maxlength="8" spellcheck="false" placeholder="ABCDE" aria-label="Código da sala">
         <button type="submit" data-multi="entrar">Entrar</button>
@@ -174,7 +174,7 @@
   <!-- Pausa (ESC durante a partida) -->
   <section id="tela-pausa" class="tela" aria-label="Pausa">
     <button id="sala" type="button" title="Clique para copiar o código" data-ativo="nao"><span class="rotulo">Sala</span> <span class="codigo">-----</span> <span class="jogadores">1 jogador</span></button>
-    <h1 class="titulo titulo-medio">PAUSA</h1>
+    <h1 class="titulo titulo-medio">Pausa</h1>
     <nav class="menu">
       <button type="button" data-pausa="continuar"><span class="marcador" aria-hidden="true"></span>Continuar</button>
       <button type="button" data-pausa="foto"><span class="marcador" aria-hidden="true"></span>Modo foto</button>
@@ -190,7 +190,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="config-painel" role="dialog" aria-label="Configurações">
-      <h2>CONFIGURAÇÕES</h2>
+      <h2>Configurações</h2>
       <div class="config-abas" role="tablist">
         <button type="button" role="tab" data-aba="audio" class="ativa" aria-selected="true">Áudio</button>
         <button type="button" role="tab" data-aba="video" aria-selected="false">Vídeo</button>
@@ -211,7 +211,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="painel">
-      <h2>PERSONALIZAR</h2>
+      <h2>Personalizar</h2>
       <div class="abas" role="tablist">
         <button type="button" role="tab" data-aba="passaro" class="ativa" aria-selected="true">Pássaro</button>
         <button type="button" role="tab" data-aba="variacao" aria-selected="false">Variação</button>
@@ -268,8 +268,8 @@
     <div id="painel-barco" data-modo="oculto">
       <p class="embarcar"><kbd class="tecla-interagir">E</kbd> pilotar o barco</p>
       <div class="instrumentos">
-        <div class="linha"><span class="rotulo">VELOCIDADE</span><span class="velocidade">0,0 nós</span></div>
-        <div class="linha"><span class="rotulo">VELA</span><span class="vela-barra"><i></i></span><span class="vela-texto">0%</span></div>
+        <div class="linha"><span class="rotulo">Velocidade</span><span class="velocidade">0,0 nós</span></div>
+        <div class="linha"><span class="rotulo">Vela</span><span class="vela-barra"><i></i></span><span class="vela-texto">0%</span></div>
         <button type="button" class="sair-timao">Sair do timão</button>
       </div>
     </div>
@@ -300,6 +300,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=bdad7149"></script>
+  <script type="module" src="game.js?v=a844a946"></script>
 </body>
 </html>
