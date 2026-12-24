@@ -1800,3 +1800,5 @@ body:not(.toque) .diario-aba { padding: 0 15px; }
 .novidades-lista strong { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: var(--peso-botao); }
 .novidades-lista p { margin: 4px 0 0; font-size: 16px; line-height: 1.35; color: var(--creme-suave); }
 .novidade-nova { padding: 1px 8px; font-size: 13px; color: #3a2414; background: #ffd23c; border-radius: 6px; }
+/* celular: aviso comprido não encosta no botão de pilotar */
+.toque #tela-jogo:has(#painel-barco[data-modo="perto"]:not([hidden])) #aviso { max-width: calc(100vw - 2 * (var(--lado-d) + 215px)); }
