@@ -769,6 +769,8 @@ body[data-estado="abertura"] > :not(#filme):not(#mundo):not(#cortina) { visibili
   animation: entrar-prompt 0.18s var(--ease);
 }
 #prompt-acao[hidden] { display: none; }
+/* pescando, conversar e pegar esperam: a dica ficava atrás do painel da pesca */
+body:has(#pesca:not([hidden])) :is(#prompt-npc, #prompt-acao) { display: none; }
 #prompt-npc:not([hidden]) ~ #prompt-acao { bottom: calc(26% + 52px); }
 #dialogo-npc:not([hidden]) ~ #prompt-acao { display: none; }
 @keyframes entrar-prompt { from { opacity: 0; translate: 0 4px; } }
@@ -1725,3 +1727,13 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 .feita .desafio-marca { background: #8fdc7a; border-color: #8fdc7a; }
 .feita .desafio-conta { color: #a6e59a; }
 .desafio .ui-nota { margin: 2px 0 0; }
+
+/* Álbum de peixes do diário */
+.diario-corpo.peixes { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; align-content: start; overflow-y: auto; }
+.diario-corpo.peixes .ui-nota { grid-column: 1 / -1; text-align: left; margin: 0; }
+.peixe-album { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 8px 9px; text-align: center; background: var(--cartao); border-radius: var(--r-m); }
+.peixe-foto { width: 88px; height: 88px; margin: -8px 0 -10px; background: url("assets/pesca/album.webp") 0 0 / 900% 600%; }
+.peixe-album.falta .peixe-foto { filter: brightness(0); opacity: 0.42; }
+.peixe-album strong { font-size: 16px; font-weight: var(--peso-botao); }
+.peixe-album span:not(.peixe-foto) { font-size: 14px; color: var(--creme-suave); }
+.peixe-album.falta .peixe-raridade { opacity: 0.75; }
