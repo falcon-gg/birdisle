@@ -1754,3 +1754,7 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 .peixe-album strong { font-size: 16px; font-weight: var(--peso-botao); }
 .peixe-album span:not(.peixe-foto) { font-size: 14px; color: var(--creme-suave); }
 .peixe-album.falta .peixe-raridade { opacity: 0.75; }
+
+/* conversando, o aviso sobe para o lugar da bússola: no meio ele tapava quem fala */
+#tela-jogo:has(#dialogo-npc:not([hidden])) #bussola { visibility: hidden; }
+#tela-jogo:has(#dialogo-npc:not([hidden])) #aviso { top: 12px; }
