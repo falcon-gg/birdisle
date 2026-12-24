@@ -1780,3 +1780,10 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 .mural-foto span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .foto-botoes .botao-pequeno.secundario { background: var(--hud); border: var(--hud-borda); }
 body:not(.toque) .diario-aba { padding: 0 15px; }
+
+/* Nome na sala de quem joga sem conta */
+.nome-sala { display: flex; flex-direction: column; gap: 10px; }
+.nome-sala[hidden] { display: none; }
+#nome-sala { width: 13.4em; font-size: 20px; letter-spacing: 0; }
+.toque .entrar-sala:has(> .nome-sala:not([hidden])) { gap: 6px; }
+.toque .nome-sala { gap: 6px; }
