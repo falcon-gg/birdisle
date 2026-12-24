@@ -1787,3 +1787,16 @@ body:not(.toque) .diario-aba { padding: 0 15px; }
 #nome-sala { width: 13.4em; font-size: 20px; letter-spacing: 0; }
 .toque .entrar-sala:has(> .nome-sala:not([hidden])) { gap: 6px; }
 .toque .nome-sala { gap: 6px; }
+
+/* Novidades */
+#botao-novidades { position: absolute; right: 22px; bottom: 44px; height: 42px; padding: 0 18px; font: inherit; font-size: 18px; color: var(--creme); background: var(--hud); border: var(--hud-borda); border-radius: var(--r-m); cursor: pointer; }
+#botao-novidades:focus-visible { outline: 2px solid var(--destaque-claro); outline-offset: 2px; }
+#botao-novidades.nova::after { content: ""; position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; background: #ffd23c; border: 2px solid #4a2f1e; }
+@media (hover: hover) and (pointer: fine) { #botao-novidades:hover { background: var(--madeira-forte); } }
+.toque #botao-novidades { top: calc(var(--topo) + 28px); right: var(--lado-d); bottom: auto; height: 40px; padding: 0 14px; font-size: 16px; }
+.ui-painel.novidades { width: min(620px, 94vw); max-height: min(84vh, 640px); display: flex; flex-direction: column; }
+.novidades-lista { margin: 0; padding: 0 4px 0 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 8px; }
+.novidades-lista li { padding: 10px 14px; background: var(--cartao); border-radius: var(--r-m); }
+.novidades-lista strong { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: var(--peso-botao); }
+.novidades-lista p { margin: 4px 0 0; font-size: 16px; line-height: 1.35; color: var(--creme-suave); }
+.novidade-nova { padding: 1px 8px; font-size: 13px; color: #3a2414; background: #ffd23c; border-radius: 6px; }
