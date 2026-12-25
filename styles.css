@@ -1595,10 +1595,11 @@ body.toque {
 .roda button { font: inherit; font-size: 16px; color: var(--creme); padding: 8px 14px; background: var(--alerta); border: 1px solid var(--borda-forte); border-radius: var(--r-m); cursor: pointer; }
 .roda kbd { font: inherit; color: #f2c14e; margin-right: 8px; }
 .show-partes { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 6px; }
-.show-partes li { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 14px; background: var(--cartao); border-radius: var(--r-m); font-size: 16px; }
-.show-partes b { font-weight: 400; color: var(--creme); }
-.show-partes span { font-size: 14px; opacity: 0.8; }
-.show-partes i { font-style: normal; font-variant-numeric: tabular-nums; color: #f2c14e; }
+.show-partes > li { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 14px; background: var(--cartao); border-radius: var(--r-m); font-size: 16px; }
+.show-partes > li > b { font-weight: 400; color: var(--creme); }
+.show-partes > li > span { font-size: 14px; opacity: 0.8; }
+.show-partes > li > i { font-style: normal; font-variant-numeric: tabular-nums; color: #f2c14e; }
+.show-partes > li > :is(.campo, .amigos-form) { grid-column: 1 / -1; min-width: 0; width: 100%; box-sizing: border-box; margin: 0; }
 .show-partes .feita { opacity: 0.5; }
 .show-partes .agora { background: rgba(242, 193, 78, 0.24); }
 .toque :is(#torneio, #pega, #disputa) { top: 64px; right: calc(var(--lado-d) + 4px); width: 190px; padding: 8px 12px; }
@@ -1609,7 +1610,7 @@ body.toque {
 .toque .torneio-eu { font-size: 12px; margin-top: 4px; }
 /* drop na tela: o placar encolhe para os dois caberem */
 .toque :has(> #drop:not([hidden])) > :is(#torneio, #pega, #disputa) :is(.torneio-lista, .torneio-eu) { display: none; }
-@media (max-width: 760px), (max-height: 420px) { .show-partes li { grid-template-columns: 1fr auto; } .show-partes span { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 760px), (max-height: 420px) { .show-partes > li { grid-template-columns: 1fr auto; } .show-partes > li > span { grid-column: 1 / -1; grid-row: 2; } }
 
 /* Gemas, pacotes, quiz e anúncio do painel */
 .ui-gema { display: inline-block; width: 1em; height: 0.9em; margin-right: 0.3em; vertical-align: -0.08em; flex: none; background: url("assets/ui/gema.png") center / contain no-repeat; image-rendering: pixelated; }
@@ -1899,3 +1900,17 @@ body:not(.toque) .diario-aba { padding: 0 15px; }
 .novidade-nova { padding: 1px 8px; font-size: 13px; color: #3a2414; background: #ffd23c; border-radius: 6px; }
 /* celular: aviso comprido não passa por cima das tarefas (à esquerda) nem do botão de pilotar (à direita) */
 .toque #aviso { max-width: max(230px, calc(100vw - 2 * (var(--lado-d) + 222px))); text-wrap: balance; }
+
+/* Painel: o MP3 de um amigo, dentro da ordem do show (admin-amigos.js) */
+.amigos-lista { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.amigos-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; padding: 6px 14px; background: var(--cartao); border-radius: var(--r-m); }
+.amigos-lista li > div:first-child { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.amigos-lista b { font-weight: 400; font-size: 18px; }
+.amigos-lista span { font-size: 14px; color: #e8cfa8; }
+.amigos-form { padding: 6px 14px; border: 1px dashed var(--borda); border-radius: var(--r-m); }
+.amigos-escolher { position: relative; display: inline-flex; align-items: center; }
+.amigos-escolher:focus-within { outline: 2px solid var(--creme); outline-offset: 2px; }
+.amigos-arquivo { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.amigos-nome-arquivo { font-size: 15px; color: #e8cfa8; min-width: 0; overflow-wrap: anywhere; }
+.amigos-confirmo { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 16px; line-height: 1.35; cursor: pointer; }
+.amigos-confirmo input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; }
