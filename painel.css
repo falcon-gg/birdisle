@@ -21,6 +21,6 @@ h1 { margin: 0; font-size: 30px; line-height: 1.1; text-shadow: var(--sombra-tex
   h1 { font-size: 25px; }
   .config-abas { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; }
   .config-abas button { flex: none; height: 44px; padding: 0 16px; font-size: 17px; }
-  .amigos-lista .linha-acao { width: 100%; }
+  .show-partes .campo { font-size: 17px; }
   .linha-acao .campo { font-size: 17px; }
 }

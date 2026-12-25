@@ -1594,16 +1594,12 @@ body.toque {
 .roda { position: absolute; left: 50%; bottom: calc(var(--hotbar-base) + var(--hotbar-slot) + 34px); transform: translateX(-50%); z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: max-content; max-width: 88vw; }
 .roda button { font: inherit; font-size: 16px; color: var(--creme); padding: 8px 14px; background: var(--alerta); border: 1px solid var(--borda-forte); border-radius: var(--r-m); cursor: pointer; }
 .roda kbd { font: inherit; color: #f2c14e; margin-right: 8px; }
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 8px 0; }
-.presets button { display: grid; gap: 2px; align-content: start; min-height: 60px; padding: 8px 14px; font: inherit; font-size: 18px; text-align: left; color: var(--creme); background: var(--madeira); border: 1px solid var(--borda); border-radius: 12px; cursor: pointer; touch-action: manipulation; }
-.presets b { font-weight: 400; }
-.presets span { font-size: 14px; color: #e8cfa8; }
-.presets button[aria-pressed="true"] { border-color: #f2c14e; box-shadow: 0 0 0 1px #f2c14e inset; }
 .show-partes { list-style: none; margin: 12px 0 4px; padding: 0; display: grid; gap: 6px; }
-.show-partes li { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 14px; background: var(--cartao); border-radius: var(--r-m); font-size: 16px; }
-.show-partes b { font-weight: 400; color: var(--creme); }
-.show-partes span { font-size: 14px; opacity: 0.8; }
-.show-partes i { font-style: normal; font-variant-numeric: tabular-nums; color: #f2c14e; }
+.show-partes > li { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 14px; background: var(--cartao); border-radius: var(--r-m); font-size: 16px; }
+.show-partes > li > b { font-weight: 400; color: var(--creme); }
+.show-partes > li > span { font-size: 14px; opacity: 0.8; }
+.show-partes > li > i { font-style: normal; font-variant-numeric: tabular-nums; color: #f2c14e; }
+.show-partes > li > :is(.campo, .amigos-form) { grid-column: 1 / -1; min-width: 0; width: 100%; box-sizing: border-box; margin: 0; }
 .show-partes .feita { opacity: 0.5; }
 .show-partes .agora { background: rgba(242, 193, 78, 0.24); }
 .toque :is(#torneio, #pega, #disputa) { top: 64px; right: calc(var(--lado-d) + 4px); width: 190px; padding: 8px 12px; }
@@ -1614,7 +1610,7 @@ body.toque {
 .toque .torneio-eu { font-size: 12px; margin-top: 4px; }
 /* drop na tela: o placar encolhe para os dois caberem */
 .toque :has(> #drop:not([hidden])) > :is(#torneio, #pega, #disputa) :is(.torneio-lista, .torneio-eu) { display: none; }
-@media (max-width: 760px), (max-height: 420px) { .show-partes li { grid-template-columns: 1fr auto; } .show-partes span { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 760px), (max-height: 420px) { .show-partes > li { grid-template-columns: 1fr auto; } .show-partes > li > span { grid-column: 1 / -1; grid-row: 2; } }
 
 /* Gemas, pacotes, quiz e anúncio do painel */
 .ui-gema { display: inline-block; width: 1em; height: 0.9em; margin-right: 0.3em; vertical-align: -0.08em; flex: none; background: url("assets/ui/gema.png") center / contain no-repeat; image-rendering: pixelated; }
@@ -1905,19 +1901,9 @@ body:not(.toque) .diario-aba { padding: 0 15px; }
 /* celular: aviso comprido não passa por cima das tarefas (à esquerda) nem do botão de pilotar (à direita) */
 .toque #aviso { max-width: max(230px, calc(100vw - 2 * (var(--lado-d) + 222px))); text-wrap: balance; }
 
-/* Painel: músicas dos amigos do Owner (admin-amigos.js) */
-.amigos-agora { display: grid; gap: 4px; padding: 12px 14px; background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--r-m); }
-.amigos-agora b { font-weight: 400; font-size: 18px; }
-.amigos-agora span { font-size: 15px; color: #e8cfa8; font-variant-numeric: tabular-nums; }
-.amigos-agora.pedindo { border-color: #f2c14e; }
-.seq-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 45%), 1fr)); gap: 8px; margin-top: 8px; }
-.seq-grade .botao-pequeno { min-width: 0; min-height: 48px; height: auto; margin: 0; padding: 6px 10px; line-height: 1.15; white-space: normal; }
-.seq-grade .larga { grid-column: 1 / -1; }
-.seq-grade [aria-pressed="true"] { outline: 2px solid var(--creme); outline-offset: -2px; }
-.presets button:disabled { opacity: 0.45; cursor: default; }
+/* Painel: o MP3 de um amigo, dentro da ordem do show (admin-amigos.js) */
 .amigos-lista { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
-.amigos-lista li:not(.vazio) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; padding: 6px 14px; background: var(--cartao); border-radius: var(--r-m); }
-.amigos-lista li.agora { background: rgba(242, 193, 78, 0.24); }
+.amigos-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; padding: 6px 14px; background: var(--cartao); border-radius: var(--r-m); }
 .amigos-lista li > div:first-child { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .amigos-lista b { font-weight: 400; font-size: 18px; }
 .amigos-lista span { font-size: 14px; color: #e8cfa8; }
