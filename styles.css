@@ -538,6 +538,8 @@ body[data-estado="perfil"] #escurecer, body[data-estado="admin"] #escurecer, bod
 .cartao .sub { font-size: 14px; color: #e8cfa8; }
 .cartao.bloqueada { opacity: 0.55; }
 .tag-pilula { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 15px; color: #1d150e; letter-spacing: 0.08em; }
+.tag-pilula.so-desenho { padding: 0; vertical-align: middle; }
+.tag-jojo { display: block; height: 28px; width: auto; }
 .vazio { padding: 18px 4px; color: var(--creme); opacity: 0.85; }
 .perfil-msg, .admin-status { min-height: 1.2em; margin: 8px 0 0; font-size: 15px; color: var(--creme); }
 .tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
