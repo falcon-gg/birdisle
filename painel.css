@@ -24,3 +24,12 @@ h1 { margin: 0; font-size: 30px; line-height: 1.1; text-shadow: var(--sombra-tex
   .show-partes .campo { font-size: 17px; }
   .linha-acao .campo { font-size: 17px; }
 }
+
+/* celular em pé: cada jogador vira um bloco, com os botões embaixo (como no jogo) */
+@media (max-width: 700px) {
+  .tabela-jogadores, .tabela-jogadores tbody { display: block; }
+  .tabela-jogadores tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 0; border-top: 1px solid rgba(255, 236, 205, 0.1); }
+  .tabela-jogadores tr:first-child { display: none; }
+  .tabela-jogadores td { padding: 0; border: 0; }
+  .tabela-jogadores td:last-child { flex-basis: 100%; }
+}

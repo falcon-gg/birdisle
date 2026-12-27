@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=e1fda2c6">
+  <link rel="stylesheet" href="styles.css?v=3ac991b3">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -143,6 +143,27 @@
         <button class="botao-pequeno" type="submit">Enviar</button>
       </form>
       <div class="config-corpo" id="admin-corpo"></div>
+      <p class="admin-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Painel do Mod: menor, sem nada do Adm Abuse (só aparece para quem é Mod; o servidor confere cada comando) -->
+  <section id="tela-mod" class="tela" aria-label="Painel de mod">
+    <button class="botao-voltar" data-mod="voltar" type="button" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="config-painel painel-mod" role="dialog" aria-label="Painel de mod">
+      <h2>Painel de mod</h2>
+      <form class="linha-acao admin-anuncio" id="mod-anuncio">
+        <input class="campo" id="mod-texto" maxlength="200" placeholder="Anúncio para todos" autocomplete="off" enterkeyhint="send" aria-label="Anúncio para todos">
+        <button class="botao-pequeno" type="submit">Anunciar</button>
+      </form>
+      <form class="linha-acao" id="mod-busca">
+        <input class="campo" id="mod-quem" placeholder="Nickname ou Bird ID" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nickname ou Bird ID">
+        <label><input type="checkbox" id="mod-online" checked> Só online</label>
+        <button class="botao-pequeno secundario" type="submit">Buscar</button>
+      </form>
+      <div class="config-corpo mod-jogadores" id="mod-corpo"></div>
       <p class="admin-status" aria-live="polite"></p>
     </div>
   </section>
@@ -343,6 +364,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=5c6756ad"></script>
+  <script type="module" src="game.js?v=e365de2e"></script>
 </body>
 </html>

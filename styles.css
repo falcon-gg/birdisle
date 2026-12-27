@@ -508,10 +508,19 @@ kbd {
 #selo-conta .bid { color: #ffe3b3; letter-spacing: 0.08em; }
 
 /* ------------------------------------------------ perfil e painel admin */
-#tela-perfil, #tela-admin { display: grid; place-items: center; padding: 3vh 3vw; }
-#tela-perfil .botao-voltar, #tela-admin .botao-voltar { position: absolute; top: 4.5vh; left: 3.2vw; z-index: 2; }
-body[data-estado="perfil"] #escurecer, body[data-estado="admin"] #escurecer, body[data-estado="login"] #escurecer { opacity: 1; background: rgba(14, 10, 6, 0.38); }
+#tela-perfil, #tela-admin, #tela-mod { display: grid; place-items: center; padding: 3vh 3vw; }
+#tela-perfil .botao-voltar, #tela-admin .botao-voltar, #tela-mod .botao-voltar { position: absolute; top: 4.5vh; left: 3.2vw; z-index: 2; }
+body[data-estado="perfil"] #escurecer, body[data-estado="admin"] #escurecer, body[data-estado="mod"] #escurecer, body[data-estado="login"] #escurecer { opacity: 1; background: rgba(14, 10, 6, 0.38); }
 .painel-admin { width: min(1040px, 94vw); }
+.painel-mod { width: min(640px, 94vw); }
+.painel-mod .admin-anuncio #mod-texto, #mod-busca #mod-quem { flex: 1 1 200px; }
+.mod-jogador { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 2px; border-top: 1px solid rgba(255, 236, 205, 0.1); }
+.mod-jogador > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mod-jogador b { font-size: 17px; font-weight: 400; }
+.mod-jogador small { display: block; font-size: 14px; color: #e8cfa8; }
+.mod-jogador small.online { color: #a6e3a1; }
+.mod-jogador .campo { flex: 1; min-width: 0; }
+#anuncio .anuncio-de .tag-pilula { text-shadow: none; -webkit-text-stroke: 0; font-size: 0.55em; padding: 2px 10px; vertical-align: middle; }
 .ficha { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 18px; }
 .ficha .rotulo { font-size: 18px; color: #e8cfa8; }
 .ficha .valor { font-size: 22px; user-select: text; }
@@ -1379,9 +1388,9 @@ body.toque {
 .toque .menu button[data-acao="jogar"] { min-height: 44px; font-size: clamp(26px, 8dvh, 40px); margin: 0; }
 .toque .menu-divisor { margin: 5px 0; }
 .toque #selo-conta { position: absolute; right: var(--lado-d); top: var(--topo); margin: 0; font-size: 14px; }
-.toque :is(.botao-voltar, #voltar), .toque :is(#tela-saves, #tela-config, #tela-perfil, #tela-admin, #tela-multi) .botao-voltar { left: var(--lado-e); top: var(--topo); width: 44px; height: 44px; border-radius: var(--r-m); }
+.toque :is(.botao-voltar, #voltar), .toque :is(#tela-saves, #tela-config, #tela-perfil, #tela-admin, #tela-mod, #tela-multi) .botao-voltar { left: var(--lado-e); top: var(--topo); width: 44px; height: 44px; border-radius: var(--r-m); }
 .toque :is(.botao-voltar, #voltar) svg { width: 24px; height: 24px; }
-.toque :is(#tela-config, #tela-perfil, #tela-admin) { padding: 10px calc(var(--lado-d) + 48px) 10px calc(var(--lado-e) + 48px); }
+.toque :is(#tela-config, #tela-perfil, #tela-admin, #tela-mod) { padding: 10px calc(var(--lado-d) + 48px) 10px calc(var(--lado-e) + 48px); }
 .toque .config-painel { width: 100%; max-height: calc(100dvh - 20px); padding: 12px 18px; border-radius: var(--r-g); }
 .toque .config-painel h2 { font-size: 26px; margin-bottom: 8px; }
 .toque .config-abas { gap: 6px; margin-bottom: 8px; flex-wrap: nowrap; overflow-x: auto; justify-content: safe center; }
@@ -1578,7 +1587,7 @@ body.toque {
 .toque .loja-aviso:empty { display: none; }
 .toque .menu button:is([data-acao="admin"], [data-pausa="admin"]) { font-size: clamp(18px, 5dvh, 26px); }
 /* o painel admin tem muitas abas: elas rolam para o lado em vez de alargar o painel */
-.toque :is(#tela-config, #tela-perfil, #tela-admin) { grid-template-columns: minmax(0, 1fr); }
+.toque :is(#tela-config, #tela-perfil, #tela-admin, #tela-mod) { grid-template-columns: minmax(0, 1fr); }
 .toque .config-abas { justify-content: flex-start; }
 
 /* Adm Abuse: torneio, roda de emotes e lista do show */
