@@ -1626,6 +1626,7 @@ body.toque {
 .toque .itens-ficha { height: 40px; padding: 0 10px; font-size: 14px; }
 .toque .item-loja > img { height: 54%; }
 .toque .item-pe b { font-size: 13px; letter-spacing: 0; }
+.toque .item-pe { padding-inline: 3px; } /* "Cartola preta" cortava no celular pequeno */
 .toque .itens-titulo { font-size: 17px; margin: 2px 0 -2px; }
 .toque .item-raro { font-size: 11px; padding: 1px 6px; left: 4px; top: 4px; }
 .toque .item-pacote { height: 118px; grid-template-columns: 34% 1fr; }
@@ -1874,7 +1875,7 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 #versao { position: absolute; right: 22px; bottom: 16px; margin: 0; font-size: 15px; color: var(--creme-suave); text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); pointer-events: none; }
 .toque #versao { right: calc(var(--lado-d) + 4px); bottom: 10px; font-size: 13px; }
 
-/* celular baixo (Safari com a barra aparecendo): o microfone vai para baixo do relógio, senão cobre as tarefas */
+/* celular baixo (Safari com a barra aparecendo): microfone e gestos vão para o lado do nível, senão cobrem as tarefas */
 @media (max-height: 380px) {
   .toque #tela-loja .painel { width: 52vw; }
   .toque #tela-loja .grade { grid-template-columns: repeat(3, 1fr); }
@@ -2144,6 +2145,8 @@ dialog.bolsa .assados button { width: auto; height: auto; aspect-ratio: auto; pa
 #amigos-hud p { margin: 0; text-align: right; color: var(--creme-suave); }
 .toque #amigos-hud { right: var(--lado-d); top: calc(var(--topo) + 108px); width: 138px; font-size: 12px; gap: 3px; }
 .toque #amigos-hud > :nth-child(n + 4) { display: none; }
+@media (max-height: 380px) { .toque #amigos-hud > :nth-child(n + 3) { display: none; } } /* o terceiro ficava embaixo da asa */
+@media (max-width: 720px) { .toque #amigos-hud { right: calc(var(--lado-d) + 78px); } .toque #prompt-acao { bottom: calc(var(--pe) + 57px); } } /* o botão de correr fica em cima da asa */
 #olhos { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 8px; background: #140b06; text-align: center; }
 #olhos[hidden] { display: none; }
 #olhos b { font-size: 84px; font-weight: 400; color: #f2c14e; line-height: 1; }

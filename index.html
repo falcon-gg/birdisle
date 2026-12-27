@@ -13,7 +13,10 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=45a1f371">
+  <link rel="stylesheet" href="styles.css?v=6c1ab2a3">
+  <!-- a primeira ilha e o barco baixam junto com o jogo, e não só depois de ele abrir -->
+  <link rel="preload" as="fetch" crossorigin href="assets/models/ilha/Floresta/Ilha_Brasil.glb">
+  <link rel="preload" as="fetch" crossorigin href="assets/models/boat/Boat.glb">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -407,6 +410,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=792a98e5"></script>
+  <script type="module" src="game.js?v=9f3491fc"></script>
 </body>
 </html>
