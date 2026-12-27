@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=3ac991b3">
+  <link rel="stylesheet" href="styles.css?v=45a1f371">
 </head>
 <body data-estado="carregando">
   <canvas id="mundo" aria-label="Ilha Meia-Lua"></canvas>
@@ -26,6 +26,7 @@
     <h1 class="titulo">Bird Isle</h1>
     <p>Carregando a ilha…</p>
     <span class="cs-barra" aria-hidden="true"><i></i></span>
+    <p class="cs-dica"></p>
   </div>
 
   <!-- Entrada (e-mail e senha + nickname) -->
@@ -66,6 +67,11 @@
       <button type="button" data-acao="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
       <button type="button" data-acao="admin" hidden><span class="marcador" aria-hidden="true"></span>Painel admin</button>
     </nav>
+    <section id="resumo" hidden aria-label="Resumo do passeio">
+      <h2>Seu passeio</h2>
+      <dl></dl>
+      <button type="button" aria-label="Fechar o resumo">Fechar</button>
+    </section>
     <button id="botao-novidades" type="button">Novidades</button>
     <p id="versao"></p>
     <p id="selo-conta" hidden></p>
@@ -186,6 +192,7 @@
     <h1 class="titulo titulo-medio">Multiplayer</h1>
     <nav class="menu">
       <button type="button" data-multi="criar"><span class="marcador" aria-hidden="true"></span>Criar sala</button>
+      <button type="button" data-multi="admab"><span class="marcador" aria-hidden="true"></span>Entrar na sala ADMAB</button>
     </nav>
     <form id="form-entrar" class="entrar-sala" autocomplete="off">
       <div class="nome-sala" hidden>
@@ -208,13 +215,31 @@
     <nav class="menu">
       <button type="button" data-pausa="continuar"><span class="marcador" aria-hidden="true"></span>Continuar</button>
       <button type="button" data-pausa="convidar" hidden><span class="marcador" aria-hidden="true"></span>Convidar amigo</button>
-      <button type="button" data-pausa="pega" hidden><span class="marcador" aria-hidden="true"></span>Pega-pega</button>
-      <button type="button" data-pausa="disputa" hidden><span class="marcador" aria-hidden="true"></span>Disputa de pesca</button>
-      <button type="button" data-pausa="corrida" hidden><span class="marcador" aria-hidden="true"></span>Corrida de voo</button>
+      <button type="button" data-pausa="brincar" hidden><span class="marcador" aria-hidden="true"></span>Brincar na sala</button>
       <button type="button" data-pausa="foto"><span class="marcador" aria-hidden="true"></span>Modo foto</button>
+      <button type="button" data-pausa="esconder"><span class="marcador" aria-hidden="true"></span>Esconder a tela</button>
       <button type="button" data-pausa="configuracoes"><span class="marcador" aria-hidden="true"></span>Configurações</button>
       <button type="button" data-pausa="admin" hidden><span class="marcador" aria-hidden="true"></span>Painel admin</button>
       <button type="button" data-pausa="sair"><span class="marcador" aria-hidden="true"></span>Sair para o menu</button>
+    </nav>
+    <section id="pausa-sala" hidden aria-label="Brincar na sala">
+      <nav>
+        <button type="button" data-pausa="pega">Pega-pega</button>
+        <button type="button" data-pausa="esconde">Esconde-esconde</button>
+        <button type="button" data-pausa="ape">Corrida a pé</button>
+        <button type="button" data-pausa="corrida">Corrida de voo</button>
+        <button type="button" data-pausa="disputa">Disputa de pesca</button>
+      </nav>
+      <h2>XP nesta sala</h2>
+      <ol></ol>
+    </section>
+    <nav class="pausa-atalhos" aria-label="Atalhos">
+      <button type="button" data-pausa="diario-mapa">Mapa</button>
+      <button type="button" data-pausa="diario-missoes">Tarefas</button>
+      <button type="button" data-pausa="diario-status">Status</button>
+      <button type="button" data-pausa="diario-barco">Barco</button>
+      <button type="button" data-pausa="diario-peixes">Peixes</button>
+      <button type="button" data-pausa="mochila">Mochila</button>
     </nav>
   </section>
 
@@ -229,6 +254,7 @@
         <button type="button" role="tab" data-aba="audio" class="ativa" aria-selected="true">Áudio</button>
         <button type="button" role="tab" data-aba="video" aria-selected="false">Vídeo</button>
         <button type="button" role="tab" data-aba="controles" aria-selected="false">Controles</button>
+        <button type="button" role="tab" data-aba="jogo" aria-selected="false">Jogo</button>
       </div>
       <div class="config-corpo"></div>
       <div class="config-rodape">
@@ -271,14 +297,16 @@
     <div id="bussola" aria-hidden="true"></div>
     <div id="missao-hud" aria-label="Tarefas" hidden></div>
     <div id="folego" hidden aria-hidden="true"><i></i></div>
-    <div id="voo-hud" hidden aria-label="Voo das argolas"><span class="voo-conta"></span><b class="voo-tempo"></b><span class="voo-meta"></span></div>
+    <div id="regata-hud" class="voo-hud" hidden aria-label="Regata"><span class="voo-conta"></span><b class="voo-tempo"></b><span class="voo-meta"></span></div>
+    <div id="voo-hud" class="voo-hud" hidden aria-label="Voo das argolas"><span class="voo-conta"></span><b class="voo-tempo"></b><span class="voo-meta"></span></div>
     <div id="relogio" aria-label="Hora do dia"><span class="icone" aria-hidden="true"></span><span class="hora">09:30</span></div>
     <button id="status-hud" type="button" hidden>
       <span class="sh-linha"><b class="sh-nivel"></b><span class="sh-pontos" hidden></span></span>
       <span class="sh-barra sh-xp"><i></i></span>
       <span class="sh-linha sh-fome"><img src="assets/ui/barriga.svg" alt=""><span class="sh-barra"><i></i></span></span>
-      <span class="sh-ganho" aria-hidden="true"></span>
     </button>
+    <div id="contagem" hidden role="timer" aria-live="off"></div>
+    <canvas id="minimapa" hidden aria-hidden="true"></canvas>
     <p id="aviso" aria-live="polite"></p>
     <section id="torneio" hidden aria-label="Torneio de pesca">
       <header><span class="torneio-nome"></span><b class="torneio-tempo"></b></header>
@@ -290,6 +318,13 @@
       <ol class="torneio-lista"></ol>
       <p class="torneio-eu"></p>
     </section>
+    <section id="brincadeira" hidden aria-label="Brincadeira">
+      <header><span class="torneio-nome"></span><b class="torneio-tempo"></b></header>
+      <ol class="torneio-lista"></ol>
+      <p class="torneio-eu"></p>
+    </section>
+    <div id="olhos" hidden><b></b><p>De olhos fechados! Os amigos estão se escondendo.</p></div>
+    <div id="amigos-hud" hidden aria-label="Amigos na sala"></div>
     <section id="disputa" hidden aria-label="Disputa de pesca">
       <header><span class="torneio-nome"></span><b class="torneio-tempo"></b></header>
       <img class="disputa-peixe" alt="" hidden>
@@ -332,8 +367,16 @@
     <div id="painel-barco" data-modo="oculto">
       <p class="embarcar"><kbd class="tecla-interagir">E</kbd> pilotar o barco</p>
       <div class="instrumentos">
-        <div class="linha"><span class="rotulo">Velocidade</span><span class="velocidade">0,0 nós</span></div>
+        <div class="velocimetro">
+          <svg viewBox="0 0 120 68" aria-hidden="true"><path class="vm-trilho" d="M12 60A48 48 0 0 1 108 60"/><path class="vm-cheio" pathLength="100" d="M12 60A48 48 0 0 1 108 60"/><path class="vm-marcas" d="M8 60h9M23.200 23.200l6.300 6.300M60 8v9M96.800 23.200l-6.300 6.300M112 60h-9"/><path class="vm-ponteiro" d="M57 60L60 22L63 60Z"/><circle cx="60" cy="60" r="5"/></svg>
+          <span class="velocidade">0,0 nós</span>
+        </div>
         <div class="linha"><span class="rotulo">Vela</span><span class="vela-barra"><i></i></span><span class="vela-texto">0%</span></div>
+        <p class="tecla-sino"></p>
+        <button type="button" class="ferro" data-bordo="ancora">Âncora</button>
+        <button type="button" class="ferro" data-bordo="lanterna">Luz</button>
+        <button type="button" class="ferro" data-bordo="radio">Rádio</button>
+        <button type="button" class="tocar-sino">Sino</button>
         <button type="button" class="sair-timao">Sair do timão</button>
       </div>
     </div>
@@ -364,6 +407,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" src="game.js?v=e365de2e"></script>
+  <script type="module" src="game.js?v=792a98e5"></script>
 </body>
 </html>
