@@ -1,14 +1,18 @@
 # Músicas e efeitos sonoros do Bird Isle
 
-Todos os arquivos desta pasta são gratuitos e têm licença **CC0 (domínio público)**. Podem ser usados no jogo, inclusive em versão vendida, sem precisar pedir permissão nem dar crédito. Mesmo assim, os autores estão creditados abaixo.
+Todos os arquivos desta pasta, menos `musica/lobby.mp3` (veja abaixo), são gratuitos e têm licença **CC0 (domínio público)**. Podem ser usados no jogo, inclusive em versão vendida, sem precisar pedir permissão nem dar crédito. Mesmo assim, os autores estão creditados abaixo.
 
 ## Músicas
 
 | Arquivo | Uso no jogo | Música e autor | Fonte |
 |---|---|---|---|
-| `musica/menu-happy-vibes.mp3` | Menu | "Happy Vibes", de ruskerdax | https://opengameart.org/node/160228 |
+| `musica/menu-happy-vibes.mp3` | Rádio do barco e música de evento (era a do menu) | "Happy Vibes", de ruskerdax | https://opengameart.org/node/160228 |
 | `musica/dia-feel-good-island.ogg` | Jogo, de dia | "Feel Good Island Loop", de Brandon Morris | https://opengameart.org/content/feel-good-island-loop |
 | `musica/noite-jrpg-piano.mp3` | Jogo, de noite | "JRPG Piano", de Joth | https://opengameart.org/content/jrpg-piano |
+
+### Música do lobby
+
+`musica/lobby.mp3` toca no menu e na sala. Foi feita por um amigo do kauan, que toca piano, segundo o kauan (28/12/2026). **Não é CC0**: é do autor e está aqui para uso no Bird Isle. O arquivo original não traz título nem autor.
 
 ## Efeitos
 
