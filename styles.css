@@ -50,6 +50,12 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #22303d; }
+/* iPad com o jogo na Tela de Início: o iPadOS embaça uma faixa maior que a barra do relógio e deixa 32 pontos sem página embaixo (bugs 301994 e 313800 do WebKit). No Safari o recuo de cima é zero, e nada muda.
+   A tela desce para fora do embaçado e a sobra fica preta, da cor da moldura. */
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 700px) {
+  html { background: #000; }
+  body.toque { --topo: max(12px, calc(env(safe-area-inset-top, 0px) * 2)) !important; }
+}
 body {
   font-family: var(--fonte);
   font-weight: var(--peso-texto);
