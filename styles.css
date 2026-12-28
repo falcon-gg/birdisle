@@ -420,6 +420,8 @@ body:not(.toque) #aviso { max-width: max(240px, calc(100vw - 2 * (min(290px, 27v
 #relogio[data-periodo="noite"] .icone { animation: lua-balanca 3.6s ease-in-out infinite; }
 /* chuva: a nuvem balança e "pinga" para baixo */
 #relogio[data-periodo="chuva"] .icone { animation: chuva-pinga 1.1s ease-in-out infinite; }
+/* no celular o desenho fica parado: girar sem parar refazia a interface em todo quadro */
+.toque #relogio[data-periodo] .icone:not(.trocou) { animation: none; }
 @keyframes chuva-pinga { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 3px; rotate: 4deg; } }
 #relogio .icone.trocou { animation: troca-astro 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
 @keyframes sol-gira { to { rotate: 360deg; } }
@@ -652,7 +654,7 @@ body[data-estado="perfil"] #escurecer, body[data-estado="admin"] #escurecer, bod
 /* 3 espaços redondos no rodapé central, em madeira translúcida */
 /* tamanho e altura da hotbar num lugar só: a barra de pesca se apoia neles para nunca encostar */
 body { --hotbar-base: 18px; --hotbar-slot: clamp(52px, 3.4vw, 66px); }
-body:has(#emergencia:not([hidden])) { --hotbar-base: 64px; }
+body.tem-emergencia:not(#_) { --hotbar-base: 64px; }
 #hotbar {
   position: absolute; left: 50%; bottom: var(--hotbar-base); transform: translateX(-50%);
   display: flex; gap: 14px; pointer-events: none;
@@ -819,7 +821,7 @@ body[data-estado="abertura"] > :not(#filme):not(#mundo):not(#cortina) { visibili
 }
 #prompt-acao[hidden] { display: none; }
 /* pescando, conversar e pegar esperam: a dica ficava atrás do painel da pesca */
-body:has(#pesca:not([hidden])) :is(#prompt-npc, #prompt-acao) { display: none; }
+body.tem-pesca:not(#_) :is(#prompt-npc, #prompt-acao) { display: none; }
 #prompt-npc:not([hidden]) ~ #prompt-acao { bottom: calc(26% + 52px); }
 #dialogo-npc:not([hidden]) ~ #prompt-acao { display: none; }
 @keyframes entrar-prompt { from { opacity: 0; translate: 0 4px; } }
@@ -1331,8 +1333,8 @@ body.toque {
 /* tela estreita: no lugar de sempre ele cobria o último espaço da barra */
 @media (max-width: 720px) { body.toque #hotbar { left: calc(50% - 68px); } #controles-mobile:not([data-voando="sim"]) .mc-correr { right: calc(var(--lado-d) + 22px); bottom: calc(var(--pe) + 104px); } }
 .mc-asa.usando, #controles-mobile[data-voando="sim"] .mc-descer.usando { transform: translateY(4px) scale(0.95); opacity: 1; }
-#dialogo-npc:not([hidden]) ~ #controles-mobile, .toque:has(#pesca:not([hidden])) #controles-mobile, .toque:has(.ui-modal:not([hidden])) #controles-mobile { opacity: 0; visibility: hidden; }
-.toque:has(#pesca:not([hidden])) :is(#hotbar, #botao-mochila, #botao-diario) { opacity: 0; visibility: hidden; }
+#dialogo-npc:not([hidden]) ~ #controles-mobile, .toque.tem-pesca:not(#_) #controles-mobile, .toque.tem-modal:not(._) #controles-mobile { opacity: 0; visibility: hidden; }
+.toque.tem-pesca:not(#_) :is(#hotbar, #botao-mochila, #botao-diario) { opacity: 0; visibility: hidden; }
 
 /* ---- o que aparece durante o jogo */
 .toque #mira { display: none; }
@@ -1381,7 +1383,7 @@ body.toque {
 .toque #gestos { display: grid; grid-template-columns: repeat(3, auto); bottom: calc(var(--pe) + 76px); }
 .toque #gestos[hidden] { display: none; }
 .toque #gestos button { min-height: 44px; }
-#tela-jogo:has(#gestos:not([hidden])) :is(#prompt-npc, #prompt-acao) { display: none; }
+body.tem-gestos:not(#_) #tela-jogo :is(#prompt-npc, #prompt-acao) { display: none; }
 .toque #painel-barco { right: var(--lado-d); bottom: auto; top: calc(var(--topo) + 48px); }
 .toque .tela.ativa > #painel-barco { pointer-events: none; }
 .toque #painel-barco .embarcar, .toque #painel-barco .vela-barra, .toque .sair-timao, .toque .ferro, .toque .tocar-sino { pointer-events: auto; cursor: pointer; }
@@ -1423,7 +1425,7 @@ body.toque {
 .toque #pesca { bottom: calc(var(--pe) + 10px); width: min(480px, 66vw); pointer-events: none; }
 .toque .ps-info strong { font-size: 19px; }
 .toque .ps-pista { margin: 11px 0; }
-.toque #fps { left: calc(var(--lado-e) + 160px); }
+.toque #fps { left: calc(var(--lado-e) + 160px); font-size: 12px; line-height: 1.25; white-space: pre-line; }
 .toque #drop { bottom: calc(var(--pe) + 118px); right: var(--lado-d); padding: 10px 14px; }
 .toque #drop .drop-titulo { font-size: 20px; }
 .toque #drop .drop-item { font-size: 15px; }
@@ -1672,7 +1674,7 @@ body.toque {
 .toque .torneio-lista { font-size: 13px; gap: 2px; margin-top: 4px; }
 .toque .torneio-eu { font-size: 12px; margin-top: 4px; }
 /* drop na tela: o placar encolhe para os dois caberem */
-.toque :has(> #drop:not([hidden])) > :is(#torneio, #pega, #brincadeira, #disputa) :is(.torneio-lista, .torneio-eu) { display: none; }
+.toque.tem-drop:not(#_) :is(#torneio, #pega, #brincadeira, #disputa) :is(.torneio-lista, .torneio-eu) { display: none; }
 @media (max-width: 760px), (max-height: 420px) { .show-partes > li { grid-template-columns: 1fr auto; } .show-partes > li > span { grid-column: 1 / -1; grid-row: 2; } }
 
 /* Gemas, pacotes, quiz e anúncio do painel */
@@ -1714,8 +1716,8 @@ a.loja-acao { display: inline-flex; align-items: center; justify-content: center
 .toque .quiz-pergunta { font-size: 16px; margin: 4px 0 8px; }
 .toque .quiz-opcoes button { min-height: 44px; font-size: 14px; padding: 4px 10px; }
 .toque .quiz-opcoes kbd { display: none; }
-.toque:has(#quiz:not([hidden])) #anuncio canvas { width: 56px; height: 56px; }
-.toque:has(#quiz:not([hidden])) #anuncio .anuncio-texto { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.toque.tem-quiz:not(#_) #anuncio canvas { width: 56px; height: 56px; }
+.toque.tem-quiz:not(#_) #anuncio .anuncio-texto { font-size: 14px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
 /* gift card na loja */
 .loja-gift { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; }
@@ -1736,7 +1738,7 @@ a.loja-acao { display: inline-flex; align-items: center; justify-content: center
 
 /* ------------------------------------------------ voo das argolas */
 /* no lugar da lista de tarefas: o meio da tela é das argolas */
-#tela-jogo:has(> .voo-hud:not([hidden])) > #missao-hud { display: none; }
+.tem-voo #tela-jogo > #missao-hud:not(._) { display: none; }
 .voo-hud { position: absolute; left: 24px; top: 66px; display: grid; justify-items: center; gap: 1px; padding: 8px 20px 9px; background: var(--hud); border: var(--hud-borda); border-radius: var(--r-m); text-align: center; }
 #tela-jogo.ativa > .voo-hud { pointer-events: none; }
 .voo-hud[hidden] { display: none; }
@@ -1818,12 +1820,12 @@ body.fotografando #tela-jogo > *:not(#modo-foto):not(#controles-mobile) { opacit
 .toque #video-telao { top: var(--topo); right: auto; left: var(--lado-e, 12px); }
 .toque #video-telao > div:first-child { width: auto; padding: 0; background: none; }
 .toque #video-telao span { display: none; }
-body.toque:has(#video-telao.no-telao) #missao-hud { visibility: hidden; }
-body.toque:has(#video-telao.no-telao):has(#aviso.visivel) #hotbar { opacity: 0; } /* o aviso curto passa por ali */
+body.toque.tem-telao:not(#_) #missao-hud { visibility: hidden; }
+body.toque.tem-telao:not(#_).tem-aviso:not(#_) #hotbar { opacity: 0; } /* o aviso curto passa por ali */
 /* no celular o vídeo ocupa a esquerda e o anúncio vai para a coluna da direita */
-.toque:has(#video-telao.no-telao) #anuncio { left: auto; right: var(--lado-d); top: calc(var(--topo) + 46px); transform: none; animation: none; width: 200px; max-width: 200px; gap: 0; }
-.toque:has(#video-telao.no-telao) #anuncio canvas { width: 72px; height: 72px; margin: -8px -8px -6px -10px; }
-.toque:has(#video-telao.no-telao) #anuncio .anuncio-texto { font-size: 14px; }
+.toque.tem-telao:not(#_) #anuncio { left: auto; right: var(--lado-d); top: calc(var(--topo) + 46px); transform: none; animation: none; width: 200px; max-width: 200px; gap: 0; }
+.toque.tem-telao:not(#_) #anuncio canvas { width: 72px; height: 72px; margin: -8px -8px -6px -10px; }
+.toque.tem-telao:not(#_) #anuncio .anuncio-texto { font-size: 14px; }
 dialog.bolsa button.segurar { float: none; width: 100%; height: auto; aspect-ratio: auto; padding: 8px 12px; margin: 0 0 8px; font-size: 17px; background: var(--dourado-fundo, #b98a55); color: #fff6e2; }
 dialog.bolsa button.segurar:disabled { background: rgba(255, 222, 160, 0.09); color: var(--creme-suave); cursor: default; }
 .toque dialog.bolsa button.segurar { min-height: 44px; }
@@ -1876,7 +1878,7 @@ dialog.bolsa button.segurar:disabled { background: rgba(255, 222, 160, 0.09); co
 .botao-pequeno, .botao-principal { border-radius: var(--r-m); }
 dialog.bolsa h2 { margin: 0; font-size: var(--titulo-janela); line-height: 40px; text-shadow: var(--sombra-texto); }
 /* colocando uma construção: o convite de conversa não fica por baixo do painel */
-#tela-jogo:has(#hud-construcao:not([hidden])) :is(#prompt-npc, #prompt-acao) { visibility: hidden; }
+body.tem-obra:not(#_) #tela-jogo :is(#prompt-npc, #prompt-acao) { visibility: hidden; }
 /* celular: título de saves longe do botão de voltar, janela da cabana rola até o fim, foco das abas por dentro */
 .toque #tela-saves .titulo { margin-left: 14px; }
 .toque .ui-painel.visual-cabana { overflow-y: auto; overscroll-behavior: contain; }
@@ -1906,7 +1908,7 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
   .toque .loja-gift .botao-texto::after { content: ""; position: absolute; inset: -4px 0 -10px; } /* o dedo acerta mais do que se vê */
 }
 .toque .config-corpo .linha-com-nota .nota { margin-top: 2px; }
-.toque #tela-jogo:has(#dialogo-npc:not([hidden])) #missao-hud { visibility: hidden; } /* a conversa ocupa esse lugar */
+.toque.tem-conversa:not(#_) #tela-jogo #missao-hud { visibility: hidden; } /* a conversa ocupa esse lugar */
 
 /* desafio do dia, no alto da aba Tarefas */
 .desafio { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; background: var(--cartao); border-radius: var(--r-m); }
@@ -1932,8 +1934,8 @@ dialog.bolsa .carteira span { display: inline-flex; align-items: center; gap: 7p
 .peixe-album.falta .peixe-raridade { opacity: 0.75; }
 
 /* conversando, o aviso sobe para o lugar da bússola: no meio ele tapava quem fala */
-#tela-jogo:has(#dialogo-npc:not([hidden])) #bussola { visibility: hidden; }
-#tela-jogo:has(#dialogo-npc:not([hidden])) #aviso { top: 12px; }
+body.tem-conversa:not(#_) #tela-jogo #bussola { visibility: hidden; }
+body.tem-conversa:not(#_) #tela-jogo #aviso { top: 12px; }
 
 .disputa-peixe { display: block; width: 96px; margin: 4px auto -2px; }
 .disputa-peixe[hidden] { display: none; }
@@ -2009,7 +2011,7 @@ body:not(.toque) .diario-aba { padding: 0 15px; }
 .sh-fome:is([data-estado="pouca"], [data-estado="vazia"]) img { animation: sh-aviso 1.1s ease-in-out infinite; }
 @keyframes sh-aviso { 50% { transform: scale(1.3); } }
 :is(#torneio, #pega, #brincadeira, #disputa) { top: max(13vh, 176px); }
-#tela-jogo:has(#dialogo-npc:not([hidden])) #status-hud, .editando-botoes #status-hud { visibility: hidden; }
+body.tem-conversa:not(#_) #tela-jogo #status-hud, .editando-botoes #status-hud { visibility: hidden; }
 .toque #status-hud { top: calc(var(--topo) + 46px); right: var(--lado-d); width: 146px; gap: 4px; padding: 5px 9px 7px; }
 .toque #painel-barco { top: calc(var(--topo) + 104px); }
 .toque .sh-nivel { font-size: 14px; }
@@ -2079,14 +2081,33 @@ dialog.bolsa .assados button { width: auto; height: auto; aspect-ratio: auto; pa
 /* varas de pesca */
 .ui-painel-varas { width: min(640px, 94vw); }
 .varas-lista { display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
-.vara-linha { display: flex; align-items: center; gap: 14px; padding: 8px 12px; background: var(--cartao); border: 1px solid transparent; border-left: 4px solid var(--cor, #a9804f); border-radius: var(--r-m); }
+.vara-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 8px 12px; background: var(--cartao); border: 1px solid transparent; border-left: 4px solid var(--cor, #a9804f); border-radius: var(--r-m); }
 .vara-linha.em-uso { border-color: var(--cor, #a9804f); }
 .vara-icone { width: 46px; height: 46px; flex: none; image-rendering: pixelated; }
 .vara-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .vara-texto strong { font-size: 18px; }
 .vara-sorte { font-size: 14px; color: var(--cor, var(--creme-suave)); }
 .vara-texto small { font-size: 13px; color: var(--creme-suave); }
-.vara-linha .botao-pequeno { flex: none; min-width: 104px; font-variant-numeric: tabular-nums; }
+.vara-linha .botao-pequeno { flex: none; min-width: 104px; }
+.vara-texto .vara-poder { color: var(--creme); }
+.vara-receita { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.vara-item { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 5px; font-size: 14px; background: rgba(255, 222, 160, 0.09); border-radius: 10px; }
+.vara-item img { width: 32px; height: 32px; image-rendering: pixelated; }
+.vara-item b { color: #ffd98a; font-variant-numeric: tabular-nums; }
+.vara-item.falta { color: var(--creme-suave); }
+.vara-item.falta img { filter: brightness(0) invert(0.62) sepia(0.3); opacity: 0.7; }
+.vara-item.pronto b { color: #b6f28c; }
+.toque .vara-linha { gap: 6px 10px; padding: 6px 9px; }
+.toque .vara-linha .botao-pequeno { min-width: 84px; min-height: 40px; }
+.toque .vara-item { font-size: 12px; gap: 4px; padding: 2px 7px 2px 3px; }
+.toque .vara-item img { width: 24px; height: 24px; }
+.mh-vara { border-left-color: #7ff0c0; }
+/* o peixe gigante da vara dourada */
+.puxada-barra { width: 170px; height: 12px; overflow: hidden; background: rgba(0, 0, 0, 0.4); border-radius: 6px; }
+.puxada-barra i { display: block; width: 0; height: 100%; background: #ffc93a; }
+.puxada-texto { font-size: 14px; }
+.toque .puxada-barra { width: 120px; height: 9px; }
+.toque .puxada-texto { font-size: 12px; }
 
 /* ------------------------------------------------ aba Barco, próximos níveis e abas do diário no celular */
 .diario-corpo.barco > * { flex: none; margin: 0; }
@@ -2122,7 +2143,7 @@ dialog.bolsa .assados button { width: auto; height: auto; aspect-ratio: auto; pa
 
 /* mapa pequeno, embaixo do nível */
 #minimapa { position: absolute; top: 168px; right: 24px; width: 132px; height: 132px; border: 2px solid var(--borda); border-radius: var(--r-m); background: #2f7cab; opacity: 0.94; pointer-events: none; image-rendering: pixelated; }
-#minimapa[hidden], #tela-jogo:has(:is(#torneio, #pega, #brincadeira, #disputa):not([hidden]), #painel-barco[data-modo="pilotando"]) #minimapa, #tela-jogo:has(#dialogo-npc:not([hidden])) #minimapa, .editando-botoes #minimapa { display: none; }
+#minimapa[hidden], body:is(.tem-placar, .tem-timao):not(#_) #tela-jogo #minimapa, body.tem-conversa:not(#_) #tela-jogo #minimapa, .editando-botoes #minimapa { display: none; }
 .toque #minimapa { top: calc(var(--topo) + 100px); right: var(--lado-d); width: 92px; height: 92px; }
 
 /* esconder tudo o que fica por cima do jogo */
@@ -2154,7 +2175,7 @@ dialog.bolsa .assados button { width: auto; height: auto; aspect-ratio: auto; pa
 
 /* amigos na sala: lista com distância, brincadeiras e quadro de XP */
 #amigos-hud { position: absolute; right: 24px; top: 312px; z-index: 3; display: grid; gap: 4px; width: 132px; pointer-events: none; font-size: 14px; }
-#amigos-hud[hidden], #tela-jogo:has(:is(#torneio, #pega, #brincadeira, #disputa, #dialogo-npc):not([hidden])) #amigos-hud { display: none; }
+#amigos-hud[hidden], body:is(.tem-placar, .tem-conversa):not(#_) #tela-jogo #amigos-hud { display: none; }
 #minimapa[hidden] ~ #amigos-hud { top: 176px; }
 .amigo-linha { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 3px 8px; background: var(--alerta); border-radius: var(--r-m); }
 .amigo-linha i { width: 12px; height: 12px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%); }
@@ -2215,7 +2236,7 @@ html:not(.toque) body:not(.toque) .ui-painel.diario .diario-aba { padding: 0 cla
 #carregando .cs-dica { max-width: min(560px, 84vw); min-height: 2.6em; margin: 0 auto; text-align: center; font-size: 16px; line-height: 1.3; color: var(--creme); }
 /* tela baixa no timão: o painel do barco fica no lugar do quadro de nível, para a asa não tapar "Sair do timão" */
 @media (max-height: 420px) {
-  .toque #tela-jogo:has(#painel-barco[data-modo="pilotando"]) #status-hud { display: none; }
+  .toque.tem-timao:not(#_) #tela-jogo #status-hud { display: none; }
   .toque #painel-barco[data-modo="pilotando"] { top: calc(var(--topo) + 44px); }
 }
 
@@ -2313,7 +2334,7 @@ html:not(.toque) body:not(.toque) .ui-painel.diario .diario-aba { padding: 0 cla
 
 /* ------------------------------------------------ tela limpa: nada em cima de nada (1.38.0) */
 /* janela aberta: o resto da tela do jogo não fica aparecendo cortado atrás dela */
-body:has(:is(.ui-modal:not([hidden]), dialog.bolsa[open])) :is(#controles-mobile, #missao-hud, #bussola, #status-hud, #minimapa, #relogio, #hotbar, #botao-mochila, #botao-diario, #painel-barco, #amigos-hud, #mira) { opacity: 0; visibility: hidden; }
+body.tem-janela:not(._) :is(#controles-mobile, #missao-hud, #bussola, #status-hud, #minimapa, #relogio, #hotbar, #botao-mochila, #botao-diario, #painel-barco, #amigos-hud, #mira) { opacity: 0; visibility: hidden; }
 .mh-tarefa { text-wrap: pretty; }
 /* ajustes: letra de tecla em duas linhas não encosta na linha de baixo */
 .config-corpo .linha .rotulo { line-height: 1.12; }
@@ -2362,8 +2383,8 @@ body:not(.toque) :is(#tela-loja, #guarda-roupa) .grade { grid-template-columns: 
 /* ajustes no celular: as abas já dizem onde se está, e sobra lugar para mais uma linha */
 @media (max-height: 420px) { .toque .config-painel h2 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); } }
 /* no timão, os amigos vão para baixo das tarefas: em cima do painel eles tapavam Sino e Sair do timão */
-.toque #tela-jogo:has(#painel-barco[data-modo="pilotando"]:not([hidden])) #amigos-hud { right: auto; left: var(--lado-e); top: calc(var(--topo) + 74px); }
-.toque #tela-jogo:has(#painel-barco[data-modo="pilotando"]:not([hidden])) #amigos-hud > :nth-child(n + 3) { display: none; }
+.toque.tem-timao-aberto:not(#_):not(._) #tela-jogo #amigos-hud { right: auto; left: var(--lado-e); top: calc(var(--topo) + 74px); }
+.toque.tem-timao-aberto:not(#_):not(._) #tela-jogo #amigos-hud > :nth-child(n + 3) { display: none; }
 /* modo foto no celular: a dica ficava em cima do joystick e do botão de correr */
 .toque .foto-dica { left: var(--lado-e); right: auto; top: var(--topo); bottom: auto; transform: none; max-width: min(300px, 40vw); padding: 6px 10px; font-size: 12px; text-align: left; text-wrap: balance; }
 body:not(.toque) .foto-dica { max-width: 94vw; }
@@ -2408,7 +2429,7 @@ body:not(.toque) .foto-dica { max-width: 94vw; }
   .toque .ps-selos span { font-size: 11px; padding: 1px 7px; }
 }
 /* tela estreita: a lista de amigos fica logo embaixo do nível; no meio ela cobria o botão de manobra durante o voo */
-@media (max-width: 720px) { .toque #tela-jogo:not(:has(#painel-barco[data-modo="pilotando"]:not([hidden]))) #amigos-hud { right: var(--lado-d); top: calc(var(--topo) + 84px); } }
+@media (max-width: 720px) { .toque:not(.tem-timao-aberto):not(#_):not(._) #tela-jogo #amigos-hud { right: var(--lado-d); top: calc(var(--topo) + 84px); } }
 /* diário em tela estreita: as abas correm para o lado (os nomes saíam por cima da borda) e as barras do Status voltam a ter comprimento */
 @media (max-width: 660px) {
   .toque .ui-painel.diario .diario-abas { gap: 5px; overflow-x: auto; overscroll-behavior-x: contain; margin-right: -10px; padding-right: 10px; }
@@ -2430,7 +2451,7 @@ body:not(.toque) .foto-dica { max-width: 94vw; }
   .toque:not([data-estado="login"]):not([data-estado="carregando"]) dialog::backdrop { background: none; backdrop-filter: none; }
 }
 /* no timão com amigos: a lista fica embaixo da bússola; do lado esquerdo ela cobria a última linha da missão */
-.toque #tela-jogo:has(#painel-barco[data-modo="pilotando"]:not([hidden])) #amigos-hud { left: 50%; top: calc(var(--topo) + 44px); transform: translateX(-50%); }
+.toque.tem-timao-aberto:not(#_):not(._) #tela-jogo #amigos-hud { left: 50%; top: calc(var(--topo) + 44px); transform: translateX(-50%); }
 /* letra grande no celular deitado: a fala cresce inteira e as respostas crescem menos, para caberem todas na tela sem esconder a cena */
 @media (max-height: 480px) {
   :root:is([data-letra="grande"], [data-letra="maior"]) .toque #dialogo-npc { width: min(620px, 92vw); }
