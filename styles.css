@@ -2471,3 +2471,39 @@ body:not(.toque) .foto-dica { max-width: 94vw; }
 /* a aba História é a décima segunda: letra e espaço um pouco menores para todas caberem em uma linha no toque */
 @media (min-width: 661px) { .toque .ui-painel.diario .diario-abas.diario-abas { gap: 3px; } .toque .ui-painel.diario .diario-aba.diario-aba { font-size: clamp(10.5px, 1.6vw, 11.8px); padding-inline: 2px; } }
 @media (min-width: 900px) and (min-height: 560px) { .toque .ui-painel.diario { max-width: 900px; } .toque .ui-painel.diario .diario-aba.diario-aba { font-size: clamp(11px, 1.5vw, 15px); } }
+
+/* mundo de antes da cutscene: o barco ainda não tinha âncora, luz, rádio nem sino */
+body.mundo-antes :is(.ferro, .tocar-sino) { display: none !important; }
+
+/* ------------------------------------------------ cutscene do Adm Abuse e troca de mundo (filme.js, entrada.js, capa.js) */
+#cutscene { position: fixed; inset: 0; z-index: 90; background: #000; color: var(--creme); font-family: var(--fonte); user-select: none; -webkit-user-select: none; }
+#cutscene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.4s; }
+#cutscene.passando video { opacity: 1; }
+#cutscene button { font: inherit; }
+.filme-pular, .filme-ligar-som {
+  position: absolute; top: calc(12px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); height: 40px; padding: 0 16px;
+  color: var(--creme); background: rgba(20, 14, 10, 0.55); border: var(--hud-borda); border-radius: var(--r-m); font-size: 17px; cursor: pointer;
+}
+.filme-ligar-som { right: 50%; transform: translateX(50%); }
+/* a fala: no pé do filme, grande e com contorno, para ler em qualquer cena e no celular */
+.filme-fala {
+  position: absolute; left: 50%; bottom: max(6vh, calc(10px + env(safe-area-inset-bottom))); transform: translateX(-50%); width: max-content; max-width: min(80vw, 1100px); box-sizing: border-box;
+  margin: 0; padding: 0.3em 0.7em 0.36em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(17px, min(2.5vw, 5.4vh), 42px); line-height: 1.2; color: #fffaf0;
+  background: rgba(12, 8, 6, 0.62); border-radius: var(--r-m); text-shadow: 0.06em 0.06em 0 #000;
+}
+.filme-fala.longa { font-size: clamp(15px, min(2vw, 4.3vh), 32px); }
+.filme-fala b { display: block; font-weight: 700; font-size: 0.78em; color: #ffd98a; }
+.filme-dono { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: calc(14px + env(safe-area-inset-left)); display: flex; gap: 6px; width: min(46vw, 560px); opacity: 0.86; }
+.filme-dono input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; box-sizing: border-box; font: inherit; font-size: 17px; color: #fff6e4; background: rgba(20, 14, 10, 0.72); border: var(--hud-borda); border-radius: var(--r-m); outline: none; user-select: text; -webkit-user-select: text; }
+.filme-dono button { height: 40px; padding: 0 14px; font-size: 17px; color: #fff6e4; background: var(--destaque); border: 0; border-radius: var(--r-m); cursor: pointer; }
+.filme-dono.erro input { border-color: #ff9c86; }
+/* a página recarrega no mundo novo atrás do último quadro do filme */
+html.trocando::before, html.trocando-filme::before { content: ""; position: fixed; inset: 0; z-index: 95; background: #000; }
+html.trocando-filme::before { background: #000 url("assets/filme/fim.webp") center / contain no-repeat; }
+html.trocando::before { background: #22303d; }
+html.revelando::before { opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+#ensaio { position: fixed; left: 50%; top: calc(6px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; font: 15px var(--fonte); color: var(--creme); background: var(--balao); border: var(--hud-borda); border-radius: var(--r-m); white-space: nowrap; }
+#ensaio button { height: 32px; padding: 0 12px; font: inherit; color: #fff6e4; background: var(--destaque); border: 0; border-radius: 8px; cursor: pointer; }
+#ensaio button:disabled { opacity: 0.45; }
+.mn-falas { display: grid; gap: 6px; margin: 8px 0; }
+.mn-falas textarea { height: auto; padding: 10px 12px; font: inherit; font-size: 16px; line-height: 1.35; resize: vertical; user-select: text; }
