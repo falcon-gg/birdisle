@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" href="assets/icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; media-src 'self' blob:; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://0.peerjs.com wss://0.peerjs.com https://*.supabase.co wss://*.supabase.co">
   <title>Bird Isle</title>
-  <link rel="stylesheet" href="styles.css?v=98a192b4">
-  <script src="capa.js?v=27416f11"></script>
+  <link rel="stylesheet" href="styles.css?v=c3dc7ab8">
+  <script src="capa.js?v=92e9afb0"></script>
   <!-- o barco baixa junto com o jogo; a primeira ilha, a do mundo da vez, quem pede é o entrada.js -->
   <link rel="preload" as="fetch" crossorigin href="assets/models/boat/Boat.glb">
 </head>
@@ -52,6 +52,7 @@
       <div class="login-passo" data-passo="parou" hidden>
         <button type="button" class="botao-principal" data-login="de-novo">Tentar de novo</button>
         <button type="button" class="botao-principal" data-login="launcher">Voltar ao launcher</button>
+        <button type="button" class="botao-texto" data-login="outra" hidden>Entrar com outra conta</button>
       </div>
       <p class="login-status" aria-live="polite"></p>
     </div>
@@ -195,7 +196,7 @@
     <h1 class="titulo titulo-medio">Multiplayer</h1>
     <nav class="menu">
       <button type="button" data-multi="criar"><span class="marcador" aria-hidden="true"></span>Criar sala</button>
-      <button type="button" data-multi="admab"><span class="marcador" aria-hidden="true"></span>Entrar na sala ADMAB</button>
+      <button type="button" data-multi="admab"><span class="marcador" aria-hidden="true"></span>Entrar em Adm Abuse</button>
     </nav>
     <form id="form-entrar" class="entrar-sala" autocomplete="off">
       <div class="nome-sala" hidden>
@@ -204,7 +205,7 @@
       </div>
       <label for="codigo-sala">Código da sala do amigo</label>
       <div class="linha-codigo">
-        <input id="codigo-sala" maxlength="8" spellcheck="false" placeholder="ACDEF" aria-label="Código da sala">
+        <input id="codigo-sala" maxlength="9" spellcheck="false" placeholder="ACDEF" aria-label="Código da sala">
         <button type="submit" data-multi="entrar">Entrar</button>
       </div>
     </form>
@@ -411,6 +412,6 @@
   </section>
   <div id="gire" role="status"><span class="gire-celular" aria-hidden="true"></span><p>Vire o celular de lado para jogar</p></div>
   <div id="cortina" aria-hidden="true"><p class="cortina-texto"></p><div id="cortina-save" hidden><img class="cs-fundo" alt=""><div class="cs-cartao"><img alt=""><span class="cs-nome"></span><span class="cs-ilha"></span><span class="cs-barra"><i></i></span></div></div></div>
-  <script type="module" id="entrada" src="entrada.js?v=4f9cf4fd" data-novo="game.js?v=258beb39" data-antes="antes.js?v=49839254"></script>
+  <script type="module" id="entrada" src="entrada.js?v=7f7de4dd" data-novo="game.js?v=8575c473" data-antes="antes.js?v=91cf677c"></script>
 </body>
 </html>

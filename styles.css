@@ -185,6 +185,7 @@ body.pronto #carregando { opacity: 0; pointer-events: none; }
   width: 7.2em; height: 56px; padding: 0 16px; font: inherit; font-size: 30px; letter-spacing: 0.18em;
   color: var(--creme); background: var(--campo); border: 1px solid var(--campo-borda); border-radius: var(--r-m); backdrop-filter: blur(6px); outline: none;
 }
+#codigo-sala { width: 8.6em; } /* cabe "Adm Abuse" */
 .linha-codigo input::placeholder { color: rgba(246, 234, 210, 0.3); }
 .linha-codigo input:focus { border-color: var(--borda-forte); background: var(--madeira-forte); }
 .linha-codigo button {
@@ -2486,6 +2487,7 @@ body.mundo-antes :is(.ferro, .tocar-sino) { display: none !important; }
 }
 .filme-ligar-som { right: 50%; transform: translateX(50%); }
 /* a fala: no pé do filme, grande e com contorno, para ler em qualquer cena e no celular */
+.filme-aviso { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 620px); margin: 0; text-align: center; font-size: clamp(17px, 2.4vw, 26px); line-height: 1.4; }
 .filme-fala {
   position: absolute; left: 50%; bottom: max(6vh, calc(10px + env(safe-area-inset-bottom))); transform: translateX(-50%); width: max-content; max-width: min(80vw, 1100px); box-sizing: border-box;
   margin: 0; padding: 0.3em 0.7em 0.36em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; font-size: clamp(17px, min(2.5vw, 5.4vh), 42px); line-height: 1.2; color: #fffaf0;
@@ -2499,7 +2501,7 @@ body.mundo-antes :is(.ferro, .tocar-sino) { display: none !important; }
 .filme-dono.erro input { border-color: #ff9c86; }
 /* a página recarrega no mundo novo atrás do último quadro do filme */
 html.trocando::before, html.trocando-filme::before { content: ""; position: fixed; inset: 0; z-index: 95; background: #000; }
-html.trocando-filme::before { background: #000 url("assets/filme/fim.webp") center / contain no-repeat; }
+html.trocando-filme::before { background: #000 var(--capa, url("assets/filme/fim.webp")) center / contain no-repeat; }
 html.trocando::before { background: #22303d; }
 html.revelando::before { opacity: 0; transition: opacity 1.2s; pointer-events: none; }
 #ensaio { position: fixed; left: 50%; top: calc(6px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; font: 15px var(--fonte); color: var(--creme); background: var(--balao); border: var(--hud-borda); border-radius: var(--r-m); white-space: nowrap; }
@@ -2507,3 +2509,48 @@ html.revelando::before { opacity: 0; transition: opacity 1.2s; pointer-events: n
 #ensaio button:disabled { opacity: 0.45; }
 .mn-falas { display: grid; gap: 6px; margin: 8px 0; }
 .mn-falas textarea { height: auto; padding: 10px 12px; font: inherit; font-size: 16px; line-height: 1.35; resize: vertical; user-select: text; }
+
+/* ------------------------------------------------ presets do Adm Abuse: a lista no jogo e o editor no painel do site */
+.presets-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 10px 0; }
+.preset-cartao { display: grid; gap: 4px; min-height: 64px; padding: 10px 14px; text-align: left; font: inherit; color: var(--creme); background: var(--cartao); border: 2px solid transparent; border-radius: var(--r-m); cursor: pointer; overflow-wrap: anywhere; }
+.preset-cartao b { font-weight: 400; font-size: 18px; }
+.preset-cartao span { font-size: 14px; color: #e8cfa8; }
+.preset-cartao i { font-style: normal; font-size: 14px; color: #f2c14e; }
+.preset-cartao:is(:hover, :focus-visible) { border-color: var(--borda); outline: none; }
+.preset-cartao.escolhido { border-color: #f2c14e; background: rgba(242, 193, 78, 0.2); }
+.preset-cartao:disabled { cursor: default; }
+.preset-cartao:disabled:not(.escolhido) { opacity: 0.45; }
+.outros-comandos { margin-top: 14px; }
+.outros-comandos > summary { display: flex; align-items: center; min-height: 44px; padding: 0 14px; background: var(--cartao); border-radius: var(--r-m); font-size: 16px; cursor: pointer; }
+.ed-atencao { color: #f2c14e !important; }
+.ed-problemas { margin: 6px 0; padding: 0 0 0 20px; font-size: 15px; line-height: 1.4; color: #ffc2b3; }
+.ed-problemas:empty { display: none; }
+.show-partes > li > :is(.ed-barra, .ed-parte) { grid-column: 1 / -1; min-width: 0; }
+.ed-barra { display: flex; flex-wrap: wrap; gap: 6px; }
+.ed-barra .botao-pequeno { min-width: 44px; padding-inline: 12px; font-size: 15px; }
+@media (max-width: 480px) { .ed-barra { gap: 4px; } .ed-barra .botao-pequeno { padding-inline: 7px; } }
+.linha-acao > label:has(> :is(#sh-qual, #ed-nome)) { display: grid; gap: 4px; flex: 1 1 240px; min-width: 0; }
+:is(#sh-qual, #ed-nome) { width: 100%; min-width: 0; margin: 0; box-sizing: border-box; }
+.ed-barra [aria-expanded="true"] { outline: 2px solid var(--creme); outline-offset: -2px; }
+.ed-parte { display: grid; gap: 10px; padding: 12px; border: 1px dashed var(--borda); border-radius: var(--r-m); }
+.ed-parte > * { min-width: 0; }
+.ed-parte .nota { margin: 0; font-size: 14px; line-height: 1.4; opacity: 0.8; }
+.ed-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 8px 12px; align-items: end; }
+.ed-campo { display: grid; gap: 4px; min-width: 0; font-size: 14px; }
+.ed-campo .campo { width: 100%; min-width: 0; height: 44px; margin: 0; box-sizing: border-box; font-size: 17px; }
+.ed-campo textarea.campo { height: auto; padding-block: 8px; resize: vertical; }
+.ed-largo { grid-column: 1 / -1; }
+.ed-marca { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
+.ed-marca input { flex: none; width: 20px; height: 20px; margin: 0; }
+.ed-acoes { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
+.ed-acoes > li { display: grid; gap: 8px; min-width: 0; padding: 10px 12px; background: rgba(0, 0, 0, 0.18); border-radius: var(--r-m); }
+.ed-acao-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ed-acao-topo b { font-weight: 400; font-size: 17px; color: #f2c14e; }
+.show-partes > li > .vd { grid-column: 1 / -1; display: grid; gap: 8px; min-width: 0; padding: 12px; background: rgba(0, 0, 0, 0.18); border-radius: var(--r-m); }
+.vd [hidden] { display: none; }
+.vd p { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.vd .vd-agora { font-size: 17px; }
+.vd .vd-erro { color: #ffc2b3; }
+.vd .nota { font-size: 14px; opacity: 0.8; }
+.vd-video { width: 100%; max-height: 340px; background: #000; border-radius: var(--r-m); }
+.vd progress { width: 100%; height: 12px; accent-color: #f2c14e; }
