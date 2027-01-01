@@ -7,10 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#22303d">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://*.supabase.co; style-src 'self'; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://*.supabase.co; style-src 'self'; font-src 'self'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' data: blob: https://*.supabase.co wss://*.supabase.co">
   <title>Painel do Adm Abuse</title>
-  <link rel="stylesheet" href="styles.css?v=c3dc7ab8">
-  <link rel="stylesheet" href="painel.css?v=98a4ffac">
+  <link rel="stylesheet" href="styles.css?v=a27fb061">
+  <link rel="stylesheet" href="painel.css?v=3361b0a1">
 </head>
 <body>
   <main id="entrada" hidden>
@@ -31,18 +31,22 @@
         <button class="botao-pequeno secundario" data-admin="voltar" type="button">Sair</button>
       </header>
       <div class="config-abas" role="tablist">
-        <button type="button" role="tab" data-aba-admin="show" class="ativa">Adm Abuse</button>
+        <button type="button" role="tab" data-aba-admin="show" class="ativa">Show</button>
         <button type="button" role="tab" data-aba-admin="aovivo">Ao vivo</button>
         <button type="button" role="tab" data-aba-admin="drops">Drops</button>
-        <button type="button" role="tab" data-aba-admin="competicoes">Competições</button>
-        <button type="button" role="tab" data-aba-admin="economia">Economia</button>
-        <button type="button" role="tab" data-aba-admin="eventos">Eventos</button>
+        <button type="button" role="tab" data-aba-admin="modelos">Itens</button>
         <button type="button" role="tab" data-aba-admin="jogadores">Jogadores</button>
-        <button type="button" role="tab" data-aba-admin="historico">Histórico</button>
+        <button type="button" data-aba-mais aria-expanded="false">Mais</button>
         <button type="button" role="tab" data-aba-admin="gigante" hidden>Giant Owner</button>
       </div>
+      <div class="config-abas sub-abas" role="tablist" hidden>
+        <button type="button" role="tab" data-aba-admin="competicoes">Competições</button>
+        <button type="button" role="tab" data-aba-admin="eventos">Agenda</button>
+        <button type="button" role="tab" data-aba-admin="economia">Economia</button>
+        <button type="button" role="tab" data-aba-admin="historico">Histórico</button>
+      </div>
       <form class="linha-acao admin-anuncio" id="admin-anuncio">
-        <input class="campo" id="an-texto" maxlength="200" placeholder="Anúncio: digite e aperte Enter" autocomplete="off" enterkeyhint="send" aria-label="Anúncio para todos">
+        <input class="campo" id="an-texto" maxlength="200" placeholder="Anúncio para todos" autocomplete="off" enterkeyhint="send" aria-label="Anúncio para todos">
         <select class="campo" id="an-modo" aria-label="Quando"><option value="agora">Agora</option><option value="programado">Programado</option></select>
         <input class="campo" type="datetime-local" id="an-hora" aria-label="Dia e hora" hidden>
         <button class="botao-pequeno" type="submit">Enviar</button>
@@ -51,6 +55,6 @@
       <p class="admin-status" aria-live="polite"></p>
     </div>
   </main>
-  <script type="module" src="painel.js?v=68130c3a"></script>
+  <script type="module" src="painel.js?v=f76555a4"></script>
 </body>
 </html>

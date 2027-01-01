@@ -18,9 +18,14 @@ h1 { margin: 0; font-size: 30px; line-height: 1.1; text-shadow: var(--sombra-tex
 .admin-status:empty { visibility: hidden; }
 .config-corpo:has(> .tabela) { overflow-x: auto; }
 @media (max-width: 640px) {
-  h1 { font-size: 25px; }
-  .config-abas { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; }
-  .config-abas button { flex: none; height: 44px; padding: 0 16px; font-size: 17px; }
+  h1 { font-size: 22px; }
+  .painel-topo { gap: 4px 12px; margin-bottom: 10px; }
+  #ligacao { order: 3; flex-basis: 100%; font-size: 14px; }
+  .config-abas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .config-abas.sub-abas { grid-template-columns: repeat(2, 1fr); }
+  .config-abas button { height: 44px; padding: 0 4px; font-size: 16px; }
+  .bloco { margin-inline: -4px; }
+  .bloco-corpo { padding-inline: 12px; }
   .show-partes .campo { font-size: 17px; }
   .linha-acao .campo { font-size: 17px; }
 }
@@ -32,4 +37,38 @@ h1 { margin: 0; font-size: 30px; line-height: 1.1; text-shadow: var(--sombra-tex
   .tabela-jogadores tr:first-child { display: none; }
   .tabela-jogadores td { padding: 0; border: 0; }
   .tabela-jogadores td:last-child { flex-basis: 100%; }
+}
+
+/* aba Itens dos amigos: o pássaro de um lado e os ajustes do outro */
+.im-oficina { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 20px; align-items: start; margin: 12px 0; }
+.im-oficina[hidden] { display: none; }
+.im-previa { display: block; width: 100%; aspect-ratio: 1; background: linear-gradient(#8fd0f2, #d9f0e0 70%, #8fc46a 70%); border-radius: var(--r-m); touch-action: pan-y; cursor: grab; }
+.im-barra { width: 100%; height: 44px; margin: 0; accent-color: #f2c14e; }
+.im-cor { padding: 4px; }
+/* a segunda fila de abas, embaixo do botão Mais */
+.sub-abas[hidden], .config-abas [hidden] { display: none; }
+.sub-abas button { height: 40px; font-size: 16px; }
+.config-abas:has(+ .sub-abas:not([hidden])) { margin-bottom: 8px; }
+.admin-anuncio { margin-top: 0; flex-wrap: wrap; }
+.admin-anuncio #an-texto { flex: 1 1 180px; }
+.admin-anuncio:has(#an-texto:placeholder-shown) #an-modo:has(option[value="agora"]:checked) { display: none; } /* a hora só aparece quando há texto */
+/* salvar acompanha a tela enquanto a ordem do show rola */
+.ed-salvar { position: sticky; top: 0; z-index: 3; margin: 0 -8px; padding: 8px; background: #33231a; border-radius: var(--r-m); }
+.ed-salvar[hidden] { display: none; }
+.im-retrato { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.im-foto { width: 110px; height: 110px; object-fit: cover; background: rgba(0, 0, 0, 0.25); border-radius: var(--r-m); }
+.im-foto[hidden] { display: none; }
+.im-buffs { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); }
+.im-buff { color: #a6e3a1; }
+.im-soltar { grid-column: 1 / -1; }
+.im-item > label { grid-column: auto; flex-direction: column; font-size: 14px; }
+.im-item > label .campo { width: 100%; box-sizing: border-box; text-align: center; }
+@media (max-width: 760px) { .im-oficina { grid-template-columns: 1fr; gap: 8px; } .im-previa { max-height: 46dvh; } }
+#tela-admin a { color: #f2c14e; }
+/* campos curtos lado a lado no celular; o botão que manda ocupa a linha */
+@media (max-width: 760px) {
+  .linha-acao:has(> label + label) > label { flex: 1 1 130px; }
+  .linha-acao > label > .campo { width: 100%; box-sizing: border-box; }
+  .linha-acao > :is(select, input).campo { flex: 1 1 140px; min-width: 0; max-width: none; }
+  #sh-comecar, #d-soltar, #e-enviar { flex: 1 1 100%; min-height: 48px; }
 }

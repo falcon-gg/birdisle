@@ -1,0 +1,16 @@
+@font-face { font-family: "Lilita One"; src: url("fonts/lilita-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; src: url("src/outono/Nunito.woff2") format("woff2"); font-weight: 200 1000; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px 48px; background: #f6ead2; color: #3a281c; font: 600 18px/1.5 "Nunito", system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; }
+h1, h2 { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+h1 { margin: 0 0 12px; font-size: clamp(30px, 7vw, 42px); }
+h2 { margin: 32px 0 8px; font-size: 25px; }
+li { margin: 6px 0; }
+.baixar { display: flex; flex-wrap: wrap; gap: 10px; }
+.baixar a { padding: 12px 18px; border-radius: 12px; background: #2f7a4d; color: #fff; text-decoration: none; }
+.baixar a:focus-visible { outline: 3px solid #3a281c; outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px 9px 0; border-top: 1px solid #d9c39a; text-align: left; vertical-align: top; }
+th { width: 34%; font-weight: 800; }
+@media print { body { background: #fff; padding: 0; font-size: 14px; } h2, tr { break-after: avoid; } .baixar { display: none; } }

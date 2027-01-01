@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Guia para os amigos do Owner que modelam itens (aba "Itens dos amigos" do painel). Os números vêm de src/modelo-regras.js e importar-modelo.js. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
+  <title>Como modelar um item para o Bird Isle</title>
+  <link rel="stylesheet" href="guia-itens.css">
+</head>
+<body>
+  <main>
+    <h1>Como modelar um item para o Bird Isle</h1>
+    <p>Você faz o item em 3D, manda o arquivo, e ele vira prêmio nos drops do jogo com o seu nome. Pode ser chapéu, óculos, colar, capa, mochila: qualquer coisa que o pássaro vista.</p>
+    <p class="baixar"><a href="assets/modelos/passaro-modelo.glb" download>Baixar o pássaro (.glb, para Blender)</a> <a href="assets/modelos/passaro-modelo.obj" download>Baixar o pássaro (.obj)</a></p>
+
+    <h2>Passo a passo no Blender</h2>
+    <ol>
+      <li>Importe o pássaro: File, Import, glTF 2.0. Ele já vem no tamanho certo. Não mude o tamanho nem o lugar dele.</li>
+      <li>Modele o item em cima do pássaro, no lugar em que ele vai ficar.</li>
+      <li>Selecione só o seu item e exporte: File, Export, glTF 2.0. Em Format, escolha <b>glTF Binary (.glb)</b>. Em Include, marque <b>Selected Objects</b>.</li>
+      <li>Deixe a opção <b>Compression</b> desligada e mande o arquivo .glb.</li>
+    </ol>
+    <p>Usa outro programa, como o Blockbench? Serve também, se ele exportar em .glb. O tamanho e a posição podem ser acertados depois, no painel do jogo.</p>
+
+    <h2>O que o arquivo pode ter</h2>
+    <table>
+      <tr><th>Formato</th><td>.glb, com as texturas dentro</td></tr>
+      <tr><th>Triângulos</th><td>No máximo 4.000. Tente ficar abaixo de 1.500: o jogo roda em celular</td></tr>
+      <tr><th>Texturas</th><td>No máximo 4 materiais com textura. Acima de 512 × 512 a imagem é reduzida</td></tr>
+      <tr><th>Peso</th><td>Até 20 MB no envio. Depois de limpo, o item precisa caber em 1 MB</td></tr>
+      <tr><th>Não entra</th><td>Ossos, animação, luz, câmera e metal ou reflexo</td></tr>
+    </table>
+
+    <h2>Medidas do pássaro</h2>
+    <p>Uma unidade do Blender é mais ou menos a altura do pássaro. No Blender, Z é para cima e o pássaro olha para o lado do Y negativo.</p>
+    <table>
+      <tr><th>Topo da cabeça</th><td>altura 0,84</td></tr>
+      <tr><th>Olhos</th><td>altura 0,72</td></tr>
+      <tr><th>Largura da cabeça</th><td>0,50 (0,25 para cada lado)</td></tr>
+      <tr><th>Frente do rosto</th><td>0,26 à frente do centro</td></tr>
+      <tr><th>Pescoço</th><td>altura 0,49</td></tr>
+      <tr><th>Costas</th><td>0,19 atrás do centro</td></tr>
+    </table>
+
+    <h2>O estilo do jogo</h2>
+    <ul>
+      <li>Tudo é feito de blocos grandes, com cor chapada. Nada de forma lisa ou arredondada.</li>
+      <li>Se usar textura, use pixel grande. O jogo não borra os pixels.</li>
+      <li>Não cubra os olhos sem querer, e deixe espaço para as asas abrirem.</li>
+      <li>Nada de tema de Natal nem de magia.</li>
+    </ul>
+
+    <h2>Só vale criação sua</h2>
+    <p>O item precisa ser ideia e trabalho seu. Não vale personagem nem marca de filme, série, anime ou outro jogo, nem modelo baixado da internet.</p>
+  </main>
+</body>
+</html>
