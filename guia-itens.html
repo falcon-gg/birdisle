@@ -6,12 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
-  <title>Como modelar um item para o Bird Isle</title>
+  <title>Como modelar um item ou uma skin para o Bird Isle</title>
   <link rel="stylesheet" href="guia-itens.css">
 </head>
 <body>
   <main>
     <h1>Como modelar um item para o Bird Isle</h1>
+    <p>Vai fazer o pássaro inteiro? <a href="#skin">Vá para a parte da skin</a>.</p>
     <p>Você faz o item em 3D, manda o arquivo, e ele vira prêmio nos drops do jogo com o seu nome. Pode ser chapéu, óculos, colar, capa, mochila: qualquer coisa que o pássaro vista.</p>
     <p class="baixar"><a href="assets/modelos/passaro-modelo.glb" download>Baixar o pássaro (.glb, para Blender)</a> <a href="assets/modelos/passaro-modelo.obj" download>Baixar o pássaro (.obj)</a></p>
 
@@ -44,6 +45,24 @@
       <tr><th>Costas</th><td>0,19 atrás do centro</td></tr>
     </table>
 
+    <h2 id="skin">Skin: o pássaro inteiro</h2>
+    <p>A skin troca o pássaro todo. Você só modela: o jogo faz ela andar, voar e pousar sozinho, com as animações dele.</p>
+    <p class="baixar"><a href="assets/modelos/passaro-partes.glb" download>Baixar o pássaro em partes (.glb)</a></p>
+    <ol>
+      <li>Importe o pássaro em partes. Cada parte do corpo é um objeto com nome, como <b>Head</b> (cabeça) e <b>Wing_L</b> (asa).</li>
+      <li>Troque as partes pelas suas e mantenha os nomes. Se uma parte tiver vários objetos, comece todos com o mesmo nome: Head_olho, Head_crista.</li>
+      <li>Deixe as asas abaixadas, os pés no chão e o tamanho parecido com o do modelo.</li>
+      <li>Exporte tudo em glTF Binary (.glb), com Compression desligada.</li>
+    </ol>
+    <table>
+      <tr><th>Cabeça</th><td>Head, com olhos e crista junto. Beak é o bico</td></tr>
+      <tr><th>Corpo e rabo</th><td>Body e Tail</td></tr>
+      <tr><th>Asas</th><td>Wing (perto do corpo), Elbow (meio) e Tip (ponta), com _L ou _R no fim</td></tr>
+      <tr><th>Pernas</th><td>Leg e Foot (pé), com _L ou _R no fim</td></tr>
+      <tr><th>Triângulos</th><td>No máximo 6.000. Tente ficar abaixo de 3.000</td></tr>
+    </table>
+    <p>Nomes em português também servem: cabeça, bico, corpo, asa, perna, pé e rabo. Sem nome nenhum, o jogo decide pelo lugar de cada parte. Modelo com ossos entra, mas as suas animações não: valem as do jogo.</p>
+
     <h2>O estilo do jogo</h2>
     <ul>
       <li>Tudo é feito de blocos grandes, com cor chapada. Nada de forma lisa ou arredondada.</li>
@@ -53,7 +72,7 @@
     </ul>
 
     <h2>Só vale criação sua</h2>
-    <p>O item precisa ser ideia e trabalho seu. Não vale personagem nem marca de filme, série, anime ou outro jogo, nem modelo baixado da internet.</p>
+    <p>O item ou a skin precisa ser ideia e trabalho seu. Não vale personagem nem marca de filme, série, anime ou outro jogo, nem modelo baixado da internet.</p>
   </main>
 </body>
 </html>

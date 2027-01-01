@@ -72,3 +72,5 @@ h1 { margin: 0; font-size: 30px; line-height: 1.1; text-shadow: var(--sombra-tex
   .linha-acao > :is(select, input).campo { flex: 1 1 140px; min-width: 0; max-width: none; }
   #sh-comecar, #d-soltar, #e-enviar { flex: 1 1 100%; min-height: 48px; }
 }
+/* skins dos amigos */
+.im-palco .botao-pequeno[aria-pressed="true"], [role="group"] > .botao-pequeno[aria-pressed="true"] { color: #2a1a0e; background: #f2c14e; }
